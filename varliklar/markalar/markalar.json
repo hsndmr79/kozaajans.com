@@ -1,0 +1,13 @@
+{
+  "aciklama": "Ofisteki marka duvari bu listeyi okur. Logo degisince bu klasordeki dosyayi ayni adla degistirmek yeter.",
+  "bekleyenler": "goster",
+  "bekleyenler_secenekleri": "deneme = yalniz bu bilgisayarda gorunur, goster = yayinda da gorunur, gizle = hicbir yerde gorunmez",
+  "markalar": [
+    {"id": "ludora", "ad": "Ludora", "tur": "Tarayıcıda oyun salonu", "logo": "ludora.webp", "zemin": ["#1F7A64", "#0A2823"], "yazi": "Okey, 101, tavla, batak, pişti, satranç ve bilardoyu arkadaşlarınızla ya da başka oyuncularla tarayıcıda oynadığınız oyun salonu.", "not": "18 yaş ve üzeri içindir, eğlence amaçlıdır. Gerçek para ödülü yoktur.", "adres": "/#proje-ludora", "dugme": "Tanıtımını görün"},
+    {"id": "ucuzcu-bakkal", "ad": "Ucuzcu Bakkal", "tur": "İnternet pazaryeri", "logo": "ucuzcu-bakkal.webp", "zemin": ["#7C2FE0", "#3B0764"], "yazi": "Alıcıyla satıcıyı buluşturan internet pazaryeri. Aradığınız ürünü ve bütçenizi yazarsınız, satıcılar size teklif verir.", "not": "Yakında alışverişe açılacak.", "adres": "/#proje-ucuzcu", "dugme": "Tanıtımını görün"},
+    {"id": "dijital-asistan", "ad": "Umay Dijital Asistan", "tur": "Sesli hatırlatma uygulaması", "logo": "dijital-asistan.webp", "zemin": ["#3B4F7C", "#1E2A44"], "yazi": "İlaç, fatura, randevu ve uçuşlarınızı yazın, saati gelince Umay sesli hatırlatsın.", "not": "Yakında indirmeye açılacak. Tıbbi cihaz değildir, tıbbi tavsiye vermez.", "adres": "/#proje-asistan", "dugme": "Tanıtımını görün", "adYaz": true},
+    {"id": "umay-akademi", "ad": "Umay Akademi", "tur": "Ücretsiz finansal eğitim", "logo": "umay-akademi-koyu-zemin.svg", "zemin": ["#2F426C", "#14203A"], "yazi": "Bütçe, borç, birikim ve dolandırıcılıktan korunma. Umay anlatır, herkes ücretsiz izler.", "adres": "akademi", "dugme": "Umay Akademi (çok yakında)", "not": "Yatırım tavsiyesi değildir."},
+    {"id": "umay-konusuyor", "ad": "Umay Konuşuyor", "tur": "Dijital sosyal medya asistanı", "logo": "umay-konusuyor.webp?v=2", "zemin": ["#0B1528", "#0B1528"], "yazi": "Canlı yayında yorumları okur, Türkçe ve sesli cevap verir. Espri yapar, dans eder.", "adres": "/#proje-umay", "dugme": "Tanıtımını görün", "bekliyor": true},
+    {"id": "umay-ablam", "ad": "Umay Ablam", "tur": "Çocuklar için uzaktan eğitim", "logo": "umay-ablam-koyu-zemin.svg", "zemin": ["#2C3870", "#1B2347"], "yazi": "1. sınıftan 12. sınıfa kadar bütün dersleri, canlı sınıf hissiyle ve anlayana kadar anlatır.", "adres": "/#proje-ablam", "dugme": "Tanıtımını görün", "bekliyor": true}
+  ]
+}

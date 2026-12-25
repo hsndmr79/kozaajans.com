@@ -1,0 +1,44 @@
+{
+ "sekreter": {
+  "ad": "Defne",
+  "hizmet": "Ön büro · karşılama",
+  "kisa": "Ne istediğimden emin değilim",
+  "ilk": "Merhaba, Koza Ajans'a hoş geldiniz! 👋 Ben Defne, Koza Ajans'ın dijital asistanıyım; ön büroda sizi ben karşılıyorum. Size nasıl yardımcı olabilirim? Aşağıdan seçebilir ya da kısaca yazabilirsiniz."
+ },
+ "site-ustasi": {
+  "ad": "Site Ustası",
+  "hizmet": "Web sitesi, SEO ve uygulama",
+  "kisa": "Web sitesi, SEO veya uygulama istiyorum",
+  "ilk": "Merhaba! 👋 Ben Site Ustası, Koza Ajans'ın dijital asistanlarındanım. Web sitesi, SEO çalışması, sitenize soru cevaplayan asistan ve mobil uygulama işlerine bakıyorum. Ne iş yapıyorsunuz, neye ihtiyacınız var?"
+ },
+ "vitrin-ustasi": {
+  "ad": "Vitrin Ustası",
+  "hizmet": "Sosyal medya ve grafik tasarım",
+  "kisa": "Sosyal medya veya logo tasarımı istiyorum",
+  "ilk": "Merhaba! 👋 Ben Vitrin Ustası, Koza Ajans'ın dijital asistanlarındanım. Sosyal medya yönetimi, Onayla Paylaş ve grafik tasarım işlerine bakıyorum. Hangi alanda çalışıyorsunuz, neye ihtiyacınız var?"
+ },
+ "metin-yazari": {
+  "ad": "Metin Yazarı",
+  "hizmet": "Makale ve metin yazımı",
+  "kisa": "Makale veya metin yazdırmak istiyorum",
+  "ilk": "Merhaba! 👋 Ben Metin Yazarı, Koza Ajans'ın dijital asistanlarındanım. Makale, blog yazısı, site ve tanıtım metinleri yazıyorum. Ne tür bir metne ihtiyacınız var?"
+ },
+ "video-ustasi": {
+  "ad": "Video Ustası",
+  "hizmet": "Tanıtım ve reklam filmi",
+  "kisa": "Tanıtım veya reklam filmi istiyorum",
+  "ilk": "Merhaba! 👋 Ben Video Ustası, Koza Ajans'ın dijital asistanlarındanım. Esnaf, işletme ve kurumlar için kısa tanıtım ve reklam filmleri hazırlıyorum. Filmi ne için kullanmak istiyorsunuz?"
+ },
+ "e-kitap-yazari": {
+  "ad": "E-Kitap Yazarı",
+  "hizmet": "E-kitap ve kitapçık yazımı",
+  "kisa": "E-kitap veya kitapçık yazdırmak istiyorum",
+  "ilk": "Merhaba! 👋 Ben E-Kitap Yazarı, Koza Ajans'ın dijital asistanlarındanım. Rehber e-kitaplar, katalog ve işletme kitapçıkları hazırlıyoruz. Nasıl bir kitap düşünüyorsunuz?"
+ },
+ "satis-asistani": {
+  "ad": "Satış Asistanı",
+  "hizmet": "Genel bilgi ve teklif",
+  "kisa": "Emin değilim, bilgi almak istiyorum",
+  "ilk": "Merhaba! 👋 Ben Satış Asistanı, Koza Ajans'ın dijital asistanlarındanım. Web sitesi ve SEO'dan sosyal medyaya, reklam filminden mobil uygulamaya dokuz hizmetimiz var. Neye ihtiyacınız olduğunu birlikte bulalım. Ne iş yapıyorsunuz?"
+ }
+}
