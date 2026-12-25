@@ -287,6 +287,17 @@ const kap = document.getElementById('sahne');
 await Promise.race([(async () => { const r = document.querySelector('#yukleniyor img'); if (r && !r.complete) await new Promise(z => { r.addEventListener('load', z); r.addEventListener('error', z); }); await new Promise(z => requestAnimationFrame(() => setTimeout(z, 0))); })(), new Promise(z => setTimeout(z, 1200))]);
 const MOBIL = matchMedia('(max-width: 767px), (pointer: coarse)').matches;
 THREE.DefaultLoadingManager.setURLModifier(u => u.replace(/^(.*\/)?varliklar\/(?:dokular|modeller\/[^/]+\/textures|peyzaj\/dokular|peyzaj\/gok)\/([^/]+)\.(?:jpg|png)$/, (_, on, ad) => `${on || ''}varliklar/hafif/${MOBIL ? 'm' : 'b'}/${MOBIL ? ad.replace(/_(nor_gl|rough|arm)(?=_1k$|$)/, '_diff') : ad}.webp`));
+const ucuzIsik = MOBIL && !new URLSearchParams(location.search).has('agirisik');
+if (ucuzIsik){   // telefonda ucuz ışık hesabı: gölgede 17 yerine 4 örnek, ortam ışığı dokudan değil RoomEnvironment'a oturtulmuş formülden, parlama kısa formülle
+  const S = THREE.ShaderChunk, degis = (ad, a, b) => { if (!S[ad].includes(a)) return console.warn('Işık yaması tutmadı:', ad); S[ad] = S[ad].replace(a, b); };
+  S.envmap_physical_pars_fragment = 'float ortamE(vec3 n){ return 1.022 + dot(n, vec3(.056, .541, .41)) - .357*n.x*n.x + .199*n.y*n.y; }\n' + S.envmap_physical_pars_fragment;
+  degis('envmap_physical_pars_fragment', 'textureCubeUV( envMap, envMapRotation * worldNormal, 1.0 )', 'vec4(ortamE(worldNormal))'); degis('envmap_physical_pars_fragment', 'textureCubeUV( envMap, envMapRotation * reflectVec, roughness )', 'vec4(ortamE(reflectVec))');
+  degis('lights_physical_pars_fragment', 'reflectedLight.directSpecular += irradiance * BRDF_GGX( directLight.direction, geometryViewDir, geometryNormal, material );', 'vec3 yh = normalize(directLight.direction + geometryViewDir); float na = material.roughness*material.roughness, nh = saturate(dot(geometryNormal, yh)), lh = saturate(dot(directLight.direction, yh)), nd = nh*nh*(na*na - 1.) + 1.00001; reflectedLight.directSpecular += irradiance*material.specularColor*min(4., RECIPROCAL_PI*na*na/(nd*nd*max(.1, lh*lh)*(na*4. + 2.)));');
+  const g = S.lights_physical_pars_fragment, i = g.indexOf('vec3 singleScattering = vec3( 0.0 );'), j = g.indexOf('reflectedLight.indirectDiffuse += diffuse * cosineWeightedIrradiance;', i);
+  if (i > 0 && j > i) S.lights_physical_pars_fragment = g.slice(0, i) + 'vec3 yansi = material.specularColor*(1. - .45*material.roughness); reflectedLight.indirectSpecular += radiance*yansi; reflectedLight.indirectDiffuse += material.diffuseColor*(1. - max(max(yansi.r, yansi.g), yansi.b))*irradiance*RECIPROCAL_PI;' + g.slice(j + 70);
+  const h = S.shadowmap_pars_fragment, a = h.indexOf('float dx0 = - texelSize.x'), b = h.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )', a);
+  if (a > 0 && b > a) S.shadowmap_pars_fragment = h.slice(0, a) + 'vec2 gd = texelSize*shadowRadius*.55; shadow = .25*(texture2DCompare(shadowMap, shadowCoord.xy + vec2(-gd.x, -gd.y*.4), shadowCoord.z) + texture2DCompare(shadowMap, shadowCoord.xy + vec2(gd.x*.4, -gd.y), shadowCoord.z) + texture2DCompare(shadowMap, shadowCoord.xy + vec2(gd.x, gd.y*.4), shadowCoord.z) + texture2DCompare(shadowMap, shadowCoord.xy + vec2(-gd.x*.4, gd.y), shadowCoord.z));\n' + h.slice(b);
+}
 const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
 const EN_COK_ORAN = Math.min(devicePixelRatio, MOBIL ? 1.5 : 2);   // telefonda 1,5: göze net, ekran kartına yarı yük
 renderer.setPixelRatio(EN_COK_ORAN);
@@ -367,8 +378,8 @@ kontrol.addEventListener('start', () => { kameraHedef = null; tur = null; });
 // ---------- Işık ve ortam yansıması ----------
 const hemi = new THREE.HemisphereLight(0xFFF6E8, 0xB9A58A, 0.45); sahne.add(hemi);
 { // gerçekçi yansıma için oda ortamı: açılışta bir kez üretilir, dosya yok
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  sahne.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; pmrem.dispose();
+  if (ucuzIsik){ const d = sahne.environment = new THREE.DataTexture(new Uint8Array(4*4*64), 4, 64); d.mapping = THREE.CubeUVReflectionMapping; d.needsUpdate = true; }   // formül dokuyu okumaz: üretilmesi de beklenmez
+  else { const pmrem = new THREE.PMREMGenerator(renderer); sahne.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; pmrem.dispose(); }
   sahne.environmentIntensity = 0.45;
 }
 const gunes = new THREE.DirectionalLight(0xFFF1DC, 2.3);
@@ -662,7 +673,7 @@ function isikliYazi(satirlar, x, y, z, w, {imza = 'Mustafa Kemal ATATÜRK', yon 
   const katman = (c, dz, o = {}) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({map:doku(c), transparent:true, alphaTest:o.alpha ?? .35, roughness:o.r ?? .35, metalness:o.m ?? .6, depthWrite:!o.isik, ...o.ek})); m.position.z = dz; grp.add(m); return m; };
   const hale = new THREE.Mesh(new THREE.PlaneGeometry(w*1.06, h*1.25), new THREE.MeshBasicMaterial({map:doku(isik), transparent:true, opacity:.85, blending:THREE.AdditiveBlending, depthWrite:false, toneMapped:false}));
   hale.position.z = .004; grp.add(hale);
-  for (let i = 0; i < 6; i++) katman(govde, .012 + i*.006, {r:.5, m:.4});                                   // derinlik: 3D gövde
+  for (let i = 0; i < 6; i += MOBIL ? 3 : 1) katman(govde, .02 + i*.006 - (MOBIL ? 0 : .008), {r:.5, m:.4});                                   // derinlik: 3D gövde
   katman(yuz, .05, {r:.28, m:.75, ek:{emissive:new THREE.Color(0x6B4A1E), emissiveIntensity:.25}});         // altın ön yüz
   return grp;
 }
@@ -3284,9 +3295,9 @@ function performansAyarla(){
   yavas = fps < HEDEF_KARE * (MOBIL ? .8 : .66) ? yavas + 1 : 0; hizli = fps > HEDEF_KARE * (MOBIL ? .93 : .85) ? hizli + 1 : 0;
   if (kalite === 'yuksek'){ if (yavas >= 3 && yuksekKademe < 3){ yavas = 0; yuksekKademe++; olcumBas = simdi + 2500; kademeUygula(); } return; }
   const gec = k => { kademe = k; yavas = hizli = 0; olcumBas = simdi + 2500; localStorage.setItem('ofisKademe', kademe); kademeUygula(); };
-  if (deneme && simdi > olcumBas){ const d = deneme; deneme = null; ilkFps ??= d.fps; if (d.yon > 0 && kademe >= 4 && fps < ilkFps * 1.1){ enAlt = 2; return gec(enAlt); }   // çözünürlüğü düşürmek kareyi artırmadıysa sebep o değil: görüntüyü geri ver
+  if (deneme && simdi > olcumBas){ const d = deneme; deneme = null; ilkFps ??= d.fps; if (d.yon > 0 && kademe >= 4 && fps < ilkFps * 1.1){ enAlt = MOBIL ? 3 : 2; return gec(enAlt); }   // çözünürlüğü düşürmek kareyi artırmadıysa sebep o değil: görüntüyü geri ver
     if (d.yon < 0 && yavas){ enUst = kademe + 1; return gec(enUst); } }
-  if (yavas >= 3 && kademe < enAlt && (kademe < KADEME.length - 2 || fps < HEDEF_KARE * .35)){ deneme = {yon:1, fps}; gec(kademe + 1); }
+  if (yavas >= 3 && kademe < enAlt && (kademe < KADEME.length - 2 || fps < HEDEF_KARE * (MOBIL ? .75 : .35))){ deneme = {yon:1, fps}; gec(kademe + 1); }
   else if (hizli >= 6 && kademe > enUst){ deneme = {yon:-1, fps}; gec(kademe - 1); }
 }
 const EN_AZ = MOBIL ? 1 : TUMLESIK ? 2 : 0; let olcumBas = 8000, hizli = 0, deneme = null, ilkFps = null, enAlt = KADEME.length - 1, enUst = EN_AZ;
@@ -3432,10 +3443,22 @@ async function cizimGiydir(){
   } catch (h){ console.warn('Yeni karakter gelmedi', id, h); } };
   for (const id of CIZIM){ const g = giy(id); if (id !== 'umay') await g; await new Promise(f => setTimeout(f, 120)); }   // Umay lansmanda kendi gece kıyafetiyle olabilir: ötekiler onu beklemez
 }
+// Telefon 60 kareyi taşıyamıyorsa düzensiz akmasın: iki ölçümde de yetişemezse bu ziyarette sabit 30 karede kalır
+const AKICI = {olur:true, son:-1e4, kare:0, sure:0, kotu:0};
+kontrol.addEventListener('change', () => { AKICI.son = performance.now(); });
+function akiciOlc(ms){
+  olcum = {bas:performance.now(), kare:0};   // 60 karelik anlar kalite kararına karışmaz
+  if (performance.now() < olcumBas || ms > 250) return;
+  AKICI.kare++; AKICI.sure += ms; if (AKICI.kare < 40) return;
+  const ort = AKICI.sure / AKICI.kare; AKICI.kare = AKICI.sure = 0;
+  AKICI.kotu = ort > 21 ? AKICI.kotu + 1 : 0; if (AKICI.kotu > 1 || ort > 30) AKICI.olur = false;
+}
 let sonKare = 0, lansman = null;   // lansman: bkz. dosyanın sonu ve varliklar/lansman/lansman.js
 Object.values(kisiler).forEach(k => HAREKETLI.push(k));
 function dongu(simdi = 0){
-  if (simdi - sonKare < (MOBIL || kalite === 'hafif' ? 30 : 12)){ requestAnimationFrame(dongu); return; }   // telefonda 30 kare/sn (pil, ısınma); 120-144 Hz ekranda boşuna fazla çizilmez
+  const hizliKare = MOBIL && kalite !== 'hafif' && AKICI.olur && simdi - AKICI.son < 700;   // telefonda bakış oynarken 60, dururken 30 kare/sn (pil, ısınma)
+  if (simdi - sonKare < (!hizliKare && (MOBIL || kalite === 'hafif') ? 27.5 : 12)){ requestAnimationFrame(dongu); return; }   // 120-144 Hz ekranda boşuna fazla çizilmez
+  if (hizliKare) akiciOlc(simdi - sonKare); else AKICI.kare = AKICI.sure = 0;
   sonKare = simdi;
   const dt = Math.min(saatG.getDelta(), .05), t = saatG.elapsedTime;
   elEsya.kahve.count = elEsya.telefon.count = 0; sohbetGuncelle(t);
@@ -3553,7 +3576,7 @@ function suruGuncelle(){
 const ofisSure = window.ofisSure = {kurulum:Math.round(performance.now())};
 if (MOBIL){   // düz renkli malzemeler beyaz dokuyla dokulu olanların programını paylaşır: derlenecek program azalır
   const beyaz = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); beyaz.colorSpace = THREE.SRGBColorSpace; beyaz.needsUpdate = true;
-  sahne.traverse(o => [].concat(o.material || []).forEach(m => { if (m.isMeshStandardMaterial && !m.isMeshPhysicalMaterial && !m.map) m.map = beyaz; }));
+  sahne.traverse(o => [].concat(o.material || []).forEach(m => { if (m.isMeshStandardMaterial && !m.isMeshPhysicalMaterial && !m.map) m.map = beyaz; if (m.bumpMap) m.bumpMap = null; }));   // küçük ekranda seçilmeyen kabartma hesabı da yapılmaz
 }
 const ofisYuzde = y => { const c = document.querySelector('#yukleniyor i'); if (c) c.style.width = Math.round(y) + '%'; };
 ofisYuzde(60);
