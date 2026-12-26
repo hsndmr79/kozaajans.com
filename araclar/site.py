@@ -55,7 +55,7 @@ def sayfa(yol, baslik, aciklama, govde, ld=(), gorsel='/varliklar/video/ofis-tur
 <link href="/varliklar/yazi/yazi.css" rel="stylesheet"><link href="/varliklar/sayfa.css" rel="stylesheet">
 {veri(*ld) if ld else ''}</head><body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
-<header class="ust"><div class="kap liste"><a href="/" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay.svg" alt="Koza Ajans" width="143" height="34"></a><nav aria-label="Ana menü"><a href="/hizmetler/">Hizmetler</a><a href="/blog/">Blog</a><a href="/demo.html">Ofisimiz</a></nav></div></header>
+<header class="ust"><div class="kap liste"><a href="/" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay.svg" alt="Koza Ajans" width="143" height="34"></a><nav aria-label="Ana menü"><a href="/hizmetler/">Hizmetler</a><a href="/blog/">Blog</a><a href="/ofis/">Ofisimiz</a></nav></div></header>
 <main id="icerik" class="kap liste">{govde}</main>
 <footer><div class="telif"><a href="{ALAN}/" aria-label="Koza Ajans, kozaajans.com"><img src="/marka/logo/simge.svg" alt="" width="24" height="24"></a><span>© Copyright <span class="telif-yil">2026</span> <a href="{ALAN}/">Koza Ajans</a> Tüm Hakları Saklıdır.</span></div>
 <div>Türkiye geneli hizmet · <a href="/hizmetler/">Hizmetler</a> · <a href="/blog/rss.xml">RSS</a> · <a href="/yasal/kvkk.html">KVKK</a> · <a href="/yasal/gizlilik.html">Gizlilik</a></div></footer>
@@ -119,7 +119,7 @@ yazilar = [y for y in map(oku, sorted((KOK / 'blog/_yazilar').glob('*.md'))) if 
 yazilar.sort(key=lambda y: (y['t'], y['url']), reverse=True)
 hizmet_yollari = {f'/hizmetler/{h["slug"]}/' for h in HIZMETLER}
 dolu = [k for k in KATEGORILER if any(y['kategori'] == k for y in yazilar)]
-gecerli = {y['yol'] for y in yazilar} | hizmet_yollari | {'/', '/blog/', '/hizmetler/', '/demo.html'} | {f'/blog/kategori/{k}/' for k in dolu}
+gecerli = {y['yol'] for y in yazilar} | hizmet_yollari | {'/', '/blog/', '/hizmetler/', '/ofis/'} | {f'/blog/kategori/{k}/' for k in dolu}
 for y in yazilar:
     for b in y['ic']:
         if b not in gecerli and not (KOK / b[1:]).is_file(): hatalar.append(f'{y["url"]}.md: iç bağlantı açılmıyor: {b}')
@@ -221,7 +221,7 @@ def ofis(s):
     return s, f'<meta property="og:title" content="Koza Ajans Sanal Ofis">\n<meta property="og:image" content="{ALAN}/varliklar/video/ofis-tur.jpg">\n'
 
 ekle('index.html', '/', islem=ana)
-ekle('demo.html', '/demo.html', islem=ofis)
+ekle('ofis/index.html', '/ofis/', islem=ofis)
 ekle('yasal/kvkk.html', '/yasal/kvkk.html', "Koza Ajans'ın kozaajans.com üzerinden işlediği kişisel veriler, işleme amaçları ve KVKK kapsamındaki haklarınız hakkında aydınlatma metni.")
 ekle('yasal/gizlilik.html', '/yasal/gizlilik.html', "kozaajans.com gizlilik politikası: sitede hangi bilgilerin işlendiği, nasıl korunduğu ve bizimle nasıl iletişime geçebileceğiniz.")
 ekle('yasal/kullanim-sartlari.html', '/yasal/kullanim-sartlari.html', "kozaajans.com kullanım şartları: sitenin ve içeriklerinin kullanım kuralları, sorumluluklar ve iletişim bilgileri.")
@@ -231,7 +231,7 @@ ekle('sohbet/aydinlatma.html', '/sohbet/aydinlatma.html', "Koza Ajans sitesindek
 harita = [('/', None), ('/hizmetler/', None)] + [(f'/hizmetler/{h["slug"]}/', None) for h in HIZMETLER]
 if yazilar: harita += [('/blog/', max(y['g'] for y in yazilar))]  # boş blog haritaya girmez
 harita += [(f'/blog/kategori/{k}/', max(y['g'] for y in yazilar if y['kategori'] == k)) for k in dolu] + [(y['yol'], y['g']) for y in yazilar]
-harita += [(f'/{p}', None) for p in ('demo.html', 'yasal/kvkk.html', 'yasal/gizlilik.html', 'yasal/kullanim-sartlari.html')]
+harita += [(f'/{p}', None) for p in ('ofis/', 'yasal/kvkk.html', 'yasal/gizlilik.html', 'yasal/kullanim-sartlari.html')]
 sayfa('/404.html', 'Sayfa Bulunamadı | Koza Ajans', 'Aradığınız sayfa taşınmış ya da kaldırılmış olabilir.',
       '<h1>Bu sayfayı bulamadık</h1><p class="giris">Adres değişmiş ya da yanlış yazılmış olabilir.</p><p><a href="/">Ana sayfaya dönün</a> ya da <a href="/hizmetler/">hizmetlerimize</a> bakın.</p>',
       dizin=False, dosya='404.html')
