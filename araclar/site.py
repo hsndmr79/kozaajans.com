@@ -81,7 +81,7 @@ def oku(p):
     if b['url'] in ('kategori', 'gorseller'): H('bu url ayrılmış, başka ad seçin')
     if p.stem != b['url']: H(f'dosya adı {b["url"]}.md olmalı')
     if b['kategori'] not in KATEGORILER: H('kategori şunlardan biri olmalı: ' + ', '.join(KATEGORILER))
-    b['etiketler'] = [x.strip() for x in b['etiketler'].split(',') if x.strip()] if isinstance(b.get('etiketler'), str) else b.get('etiketler') or []
+    b['etiketler'] = [x.strip().strip('"') for x in b['etiketler'].strip('[]').split(',') if x.strip()] if isinstance(b.get('etiketler'), str) else b.get('etiketler') or []
     if len(b['etiketler']) > 3: H('en çok 3 etiket')
     try:
         b['t'] = datetime.date.fromisoformat(b['tarih']); b['g'] = datetime.date.fromisoformat(b.get('guncelleme') or b['tarih'])
@@ -102,7 +102,8 @@ def oku(p):
     b['ic'] = set(re.findall(r'\]\((/[^)\s#]*)', m[2]))
     if len(b['ic']) < 2: U('en az 2 iç bağlantı önerilir')
     b['kelime'] = len(re.findall(r'\w+', m[2])); b['yol'] = f'/blog/{b["url"]}/'
-    g = markdown.markdown(m[2], extensions=['tables', 'fenced_code', 'sane_lists', 'attr_list'])
+    m2 = re.sub(r'^(\s*[-*] )\[ \] ', r'\1☐ ', m[2], flags=re.M)  # kontrol listesi kutusu
+    g = markdown.markdown(m2, extensions=['tables', 'fenced_code', 'sane_lists', 'attr_list'])
     def boyut(x):
         d = KOK / x[1].lstrip('/')
         w, h = Image.open(d).size if x[1].startswith('/') and d.suffix != '.svg' and d.exists() else (0, 0)

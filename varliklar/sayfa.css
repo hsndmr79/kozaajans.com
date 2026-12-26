@@ -19,7 +19,7 @@ img,video{max-width:100%;height:auto;display:block}
 .tarih{color:var(--soluk);font-size:.92rem}.giris{font-size:1.12rem}
 article{background:#fff;border-radius:16px;padding:16px 40px 40px;margin:16px auto 40px;max-width:800px;box-shadow:0 10px 30px rgba(30,42,68,.08);overflow-wrap:anywhere}
 .kapak{width:100%;border-radius:12px;margin:24px 0 12px}article img{border-radius:12px}
-table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--cizgi);padding:8px;text-align:left}
+table{border-collapse:collapse;width:100%;font-size:.95rem}article td,article th{overflow-wrap:break-word}td,th{border:1px solid var(--cizgi);padding:8px;text-align:left}
 .kapsam{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px 28px}.kapsam b{display:block}
 .dugme{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:var(--turuncu);color:var(--lacivert);font-family:var(--baslik);font-weight:700;text-decoration:none}
 .cagri{background:var(--lacivert);color:#fff;border-radius:16px;padding:12px 24px;margin:32px 0}
