@@ -138,8 +138,7 @@ for y in yazilar:
           'articleSection': KATEGORILER[y['kategori']], 'keywords': y['etiketler']}
     benzer = sorted((d for d in yazilar if d is not y), key=lambda d: (d['kategori'] != y['kategori'], -d['t'].toordinal()))[:3]
     hz = [h for h in HIZMETLER if h['kat'] == y['kategori']]
-    g = (iz + f'<article><p class="etiket">{e(KATEGORILER[y["kategori"]])}</p><h1>{e(y["baslik"])}</h1><p class="tarih">Koza Ajans · <time datetime="{y["t"]}">{gun(y["t"])}</time>'
-         + (f' · Güncelleme: <time datetime="{y["g"]}">{gun(y["g"])}</time>' if y['g'] != y['t'] else '') + f' · {max(1, round(y["kelime"] / 200))} dk okuma</p>'
+    g = (iz + f'<article><p class="etiket">{e(KATEGORILER[y["kategori"]])}</p><h1>{e(y["baslik"])}</h1><p class="tarih">Yazan: <a href="/">Koza Ajans ekibi</a> · Yayın: <time datetime="{y["t"]}">{gun(y["t"])}</time> · Güncelleme: <time datetime="{y["g"]}">{gun(y["g"])}</time> · {max(1, round(y["kelime"] / 200))} dk okuma</p>'
          + f'<img class="kapak" src="{kapak}" alt="{e(y["gorsel_alt"])}" width="1200" height="630" fetchpriority="high">{y["govde"]}'
          + (f'<p class="tarih">Etiketler: {e(", ".join(y["etiketler"]))}</p>' if y['etiketler'] else '')
          + ('<p>İlgili hizmetimiz: ' + ', '.join(f'<a href="/hizmetler/{h["slug"]}/">{e(h["ad"])}</a>' for h in hz) + '</p>' if hz else '') + CAGRI + '</article>'
