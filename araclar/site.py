@@ -16,7 +16,7 @@ KATEGORILER = {
   'web-sitesi': 'Web sitesi', 'google-seo': 'Google ve SEO', 'sosyal-medya': 'Sosyal medya',
   'video-reklam': 'Video ve reklam', 'tasarim-marka': 'Tasarım ve marka', 'yapay-zeka': 'Yapay zekâ'}
 AYLAR = 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split()
-BLOG_ACIKLAMA = "Bursa'daki küçük işletmeler için web sitesi, Google İşletme Profili, Instagram ve kısa video rehberleri. Koza Ajans blogu."
+BLOG_ACIKLAMA = "İşletmeler için web sitesi, Google İşletme Profili, Instagram ve kısa video rehberleri. Koza Ajans blogu."
 SLUG = re.compile(r'[a-z0-9]+(-[a-z0-9]+)*$')
 KURUM = {'@type': 'Organization', '@id': ALAN + '/#kurum', 'name': 'Koza Ajans', 'url': ALAN + '/',
          'logo': ALAN + '/marka/logo/logo-yatay.svg'}
@@ -58,7 +58,7 @@ def sayfa(yol, baslik, aciklama, govde, ld=(), gorsel='/varliklar/video/ofis-tur
 <header class="ust"><div class="kap liste"><a href="/" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay.svg" alt="Koza Ajans" width="143" height="34"></a><nav aria-label="Ana menü"><a href="/hizmetler/">Hizmetler</a><a href="/blog/">Blog</a><a href="/demo.html">Ofisimiz</a></nav></div></header>
 <main id="icerik" class="kap liste">{govde}</main>
 <footer><div class="telif"><a href="{ALAN}/" aria-label="Koza Ajans, kozaajans.com"><img src="/marka/logo/simge.svg" alt="" width="24" height="24"></a><span>© Copyright <span class="telif-yil">2026</span> <a href="{ALAN}/">Koza Ajans</a> Tüm Hakları Saklıdır.</span></div>
-<div>Bursa · <a href="/hizmetler/">Hizmetler</a> · <a href="/blog/rss.xml">RSS</a> · <a href="/yasal/kvkk.html">KVKK</a> · <a href="/yasal/gizlilik.html">Gizlilik</a></div></footer>
+<div>Türkiye geneli hizmet · <a href="/hizmetler/">Hizmetler</a> · <a href="/blog/rss.xml">RSS</a> · <a href="/yasal/kvkk.html">KVKK</a> · <a href="/yasal/gizlilik.html">Gizlilik</a></div></footer>
 <script>document.querySelectorAll('.telif-yil').forEach(y => {{ y.textContent = Math.max(2026, new Date().getFullYear()); }});</script>
 {'<script src="/sohbet/widget.js" data-mod="whatsapp" data-canli="yok" data-wa="905432027808" data-karsilama="yok" defer></script>' if sohbet else ''}
 </body></html>
@@ -170,7 +170,7 @@ for h in HIZMETLER:
     yol, resim = f'/hizmetler/{h["slug"]}/', f'/varliklar/hizmetler/{h["video"]}.jpg'
     iz, izld = yol_izi(('Ana sayfa', '/'), ('Hizmetler', '/hizmetler/'), (h['ad'], yol))
     ld = {'@type': 'Service', 'name': h['ad'], 'serviceType': h['ad'], 'description': h['aciklama'], 'url': ALAN + yol, 'image': ALAN + resim,
-          'areaServed': {'@type': 'City', 'name': 'Bursa'}, 'provider': KURUM}
+          'areaServed': {'@type': 'Country', 'name': 'Türkiye'}, 'provider': KURUM}
     son = [y for y in yazilar if y['kategori'] == h['kat']][:3]
     g = (iz + f'<article class="hizmet"><h1>{e(h["h1"])}</h1><p class="giris">{e(h["giris"][0])}</p><p>{e(h["giris"][1])}</p>'
          f'<p><a class="dugme" href="/#iletisim" data-sohbet-ac>{"Ücretsiz demo iste" if h["slug"] == "web-sitesi" else "İşinizi anlatın"}</a></p>'
@@ -186,7 +186,7 @@ for h in HIZMETLER:
          + f'<h2>Birlikte işe yarayan hizmetler</h2><div class="kartlar">{"".join(hkart(SLUGLA[s]) for s in h["ilgili"])}</div>')
     sayfa(yol, h['baslik'], h['aciklama'], g, [ld, izld], resim, (960, 540), sohbet=True)
 iz, izld = yol_izi(('Ana sayfa', '/'), ('Hizmetler', '/hizmetler/'))
-sayfa('/hizmetler/', 'Web Sitesi, SEO ve Sosyal Medya Hizmetleri | Koza Ajans', "Bursa'da esnafa, işletmelere ve kurumlara web sitesi, SEO, sosyal medya, tanıtım filmi, grafik tasarım ve metin hizmetleri. Her birini ayrıntısıyla inceleyin.",
+sayfa('/hizmetler/', 'Web Sitesi, SEO ve Sosyal Medya Hizmetleri | Koza Ajans', "Türkiye genelinde işletmelere, kurumlara ve esnafa web sitesi, SEO, sosyal medya, tanıtım filmi, grafik tasarım ve metin hizmetleri. Her birini ayrıntısıyla inceleyin.",
       iz + '<h1>Hizmetlerimiz</h1><p class="giris">Esnafa, işletmelere ve resmî kurumlara dijital hizmetler. Size uygun olanı seçin, ayrıntısını kendi sayfasında okuyun.</p><div class="kartlar">' + ''.join(map(hkart, HIZMETLER)) + '</div>' + CAGRI, [izld], sohbet=True)
 
 # ---------- Elle hazırlanan sayfaların SEO alanları (tekrar çalıştırmak zarar vermez) ----------
@@ -201,7 +201,7 @@ def ekle(ad, yol, aciklama=None, islem=None):
 
 def ana(s):
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S); d = json.loads(m[1])
-    d.update({'@id': ALAN + '/#kurum', 'url': ALAN + '/', 'image': ALAN + '/varliklar/video/ofis-tur.jpg', 'email': 'bilgi@kozaajans.com', 'areaServed': {'@type': 'City', 'name': 'Bursa'}})
+    d.update({'@id': ALAN + '/#kurum', 'url': ALAN + '/', 'image': ALAN + '/varliklar/video/ofis-tur.jpg', 'email': 'bilgi@kozaajans.com', 'areaServed': {'@type': 'Country', 'name': 'Türkiye'}})
     d['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': 'Hizmetler', 'itemListElement': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': h['ad'], 'url': f'{ALAN}/hizmetler/{h["slug"]}/'}} for h in HIZMETLER]}
     s = s.replace(m[0], '<script type="application/ld+json">\n' + json.dumps(d, ensure_ascii=False) + '\n</script>')
     for h in HIZMETLER:  # her karta kendi sayfasının bağlantısı

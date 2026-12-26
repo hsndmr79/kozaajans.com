@@ -111,7 +111,7 @@
 
   // Yalnızca deneme: adres sonunda #test-ozet varsa örnek bir sohbetle doğrudan özet kartı açılır
   if (WA && location.hash === '#test-ozet'){ d = {ajan:'satis-asistani', form:true, bitti:false, mesajlar:[
-    {rol:'ajan', kim:'sekreter', metin:WA_ILK}, {rol:'kullanici', metin:"Nilüfer Özlüce'de kuaförüm, sitem yok, sadece Instagram var."},
+    {rol:'ajan', kim:'sekreter', metin:WA_ILK}, {rol:'kullanici', metin:"Kuaförüm, sitem yok, sadece Instagram var."},
     {rol:'ajan', kim:'satis-asistani', metin:'Site ve Instagram için mi düşünüyorsunuz? Ne zaman başlamak istersiniz?'},
     {rol:'kullanici', metin:'Evet ikisi de. Randevuları telefonla alıyorum, online randevu olsa iyi olur. Bu ay başlamak istiyorum.'}]}; kaydet(); history.replaceState(null, '', location.pathname); }
   fetch(KOK + 'ajanlar.json').then(r => r.json()).then(j => { ajanlar = j; ajanaGec(); if (panel.classList.contains('acik')) ciz(); else if (WA && d.form && !d.bitti) ac(); });
@@ -157,7 +157,7 @@
       const y = el('div'); y.appendChild(el('b', '', a.kisa)); y.appendChild(el('span', '', a.ad + ' · ' + a.hizmet)); b.append(im, y);
       b.onclick = () => { d = {ajan:id, mesajlar:[{rol:'ajan', metin:a.ilk}], form:false, bitti:false}; kaydet(); ciz(); kok.querySelector('textarea')?.focus(); };
       s.appendChild(b); });
-    govde.appendChild(s); alt.appendChild(el('div', 'imza', 'Koza Ajans · Bursa'));
+    govde.appendChild(s); alt.appendChild(el('div', 'imza', 'Koza Ajans'));
   }
 
   function girisCiz(){

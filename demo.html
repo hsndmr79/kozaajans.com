@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Koza Ajans Sanal Ofis · Yapay Zekâ Ekibimizle Tanışın · Bursa</title>
+<title>Koza Ajans Sanal Ofis · Yapay Zekâ Ekibimizle Tanışın</title>
 <!-- seo -->
 <link rel="canonical" href="https://kozaajans.com/demo.html">
 <meta property="og:url" content="https://kozaajans.com/demo.html">
@@ -12,7 +12,7 @@
 <meta property="og:title" content="Koza Ajans Sanal Ofis">
 <meta property="og:image" content="https://kozaajans.com/varliklar/video/ofis-tur.jpg">
 <!-- /seo -->
-<meta name="description" content="Koza Ajans'ın 3D sanal ofisini gezin: web sitesi, sosyal medya ve tanıtım videosu hazırlayan yapay zekâ ekibimiz Bursa'daki küçük işletmeler için çalışıyor.">
+<meta name="description" content="Koza Ajans'ın 3D sanal ofisini gezin: web sitesi, sosyal medya ve tanıtım videosu hazırlayan yapay zekâ ekibimiz Türkiye genelindeki işletmeler için çalışıyor.">
 <link rel="icon" href="/marka/logo/simge.svg">
 <link rel="modulepreload" href="/varliklar/three/build/three.module.min.js">
 <link href="/varliklar/yazi/yazi.css" rel="stylesheet">
@@ -3715,7 +3715,7 @@ const _id = i => document.getElementById(i);
 { const satir = _id('acikSatir'), gun = () => new Date(Date.now() + 3*36e5); let i = 0;
   const yaz = () => { const s = trSaat(), g = gun().getUTCDay(), l = [];
     if (ozelGun) l.push(['🎉', ozelGun.yazi]);
-    if (s >= 22 || s < 6.5) l.push(['🌙', `Saat ${saatYaz(s)}. Bursa uyuyor, ajanlarımız çalışıyor.`]); else if (g === 0 || g === 6) l.push(['📅', `${GUNLER[g]} günü de açığız. Ajanlarımız tatil yapmaz.`]);
+    if (s >= 22 || s < 6.5) l.push(['🌙', `Saat ${saatYaz(s)}. Türkiye uyuyor, ajanlarımız çalışıyor.`]); else if (g === 0 || g === 6) l.push(['📅', `${GUNLER[g]} günü de açığız. Ajanlarımız tatil yapmaz.`]);
     l.push(['🤖', 'Burada gerçek insanlar değil, yapay zekâ ajanları çalışıyor.'], ['🕒', 'Dijital ofisimiz 7 gün 24 saat açık.'], ['✅', 'Son kontrol ve onay her zaman insanda.']);
     const [im, m] = l[i++ % l.length]; satir.innerHTML = `<b>7/24</b><span>${im} ${m}</span>`; };
   yaz(); setInterval(() => { if (!document.hidden) yaz(); }, 7000); }
