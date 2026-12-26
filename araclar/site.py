@@ -38,12 +38,13 @@ def yol_izi(*adimlar):
     ld = {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': a, 'item': ALAN + y} for i, (a, y) in enumerate(adimlar)]}
     return f'<nav class="iz" aria-label="Yol izi">{h}</nav>', ld
 
-def sayfa(yol, baslik, aciklama, govde, ld=(), gorsel='/varliklar/video/ofis-tur.jpg', olcu=(1120, 630), tur='website', ek='', sohbet=False):
-    yaz(yol.lstrip('/') + 'index.html', f'''<!DOCTYPE html>
+def sayfa(yol, baslik, aciklama, govde, ld=(), gorsel='/varliklar/video/ofis-tur.jpg', olcu=(1120, 630), tur='website', ek='', sohbet=False, dizin=True, dosya=None):
+    kok = f'<link rel="canonical" href="{ALAN}{yol}">' if dizin else '<meta name="robots" content="noindex, follow">'
+    yaz(dosya or yol.lstrip('/') + 'index.html', f'''<!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(baslik)}</title>
 <meta name="description" content="{e(aciklama)}">
-<link rel="canonical" href="{ALAN}{yol}">
+{kok}
 <meta name="theme-color" content="#1E2A44">
 <meta property="og:type" content="{tur}"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Koza Ajans">
 <meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{ALAN}{yol}">
@@ -152,7 +153,7 @@ for k in dolu:
 iz, izld = yol_izi(('Ana sayfa', '/'), ('Blog', '/blog/'))
 BOS = '<p>İlk yazılarımız çok yakında burada. Esnafın internette görünmesi için adım adım rehberler hazırlıyoruz. O zamana kadar <a href="/hizmetler/">hizmetlerimize</a> bakabilirsiniz.</p>'
 sayfa('/blog/', 'Esnaf için Dijital Rehberler | Koza Ajans Blog', BLOG_ACIKLAMA,
-      iz + f'<h1>Esnaf için dijital rehberler</h1><p class="giris">Web sitesi, Google\'da görünmek, sosyal medya ve kısa video üzerine sade, uygulanabilir yazılar.</p>{secim}<div class="kartlar">{"".join(map(kart, yazilar)) or BOS}</div>', [izld])
+      iz + f'<h1>Esnaf için dijital rehberler</h1><p class="giris">Web sitesi, Google\'da görünmek, sosyal medya ve kısa video üzerine sade, uygulanabilir yazılar.</p>{secim}<div class="kartlar">{"".join(map(kart, yazilar)) or BOS}</div>', [izld], dizin=bool(yazilar))
 zaman = lambda t: format_datetime(datetime.datetime(t.year, t.month, t.day, 6, tzinfo=datetime.timezone.utc))
 yaz('blog/rss.xml', f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
@@ -226,9 +227,12 @@ ekle('sohbet/aydinlatma.html', '/sohbet/aydinlatma.html', "Koza Ajans sitesindek
 
 # ---------- Site haritası ve robots ----------
 harita = [('/', None), ('/hizmetler/', None)] + [(f'/hizmetler/{h["slug"]}/', None) for h in HIZMETLER]
-harita += [('/blog/', max((y['g'] for y in yazilar), default=None))]
+if yazilar: harita += [('/blog/', max(y['g'] for y in yazilar))]  # boş blog haritaya girmez
 harita += [(f'/blog/kategori/{k}/', max(y['g'] for y in yazilar if y['kategori'] == k)) for k in dolu] + [(y['yol'], y['g']) for y in yazilar]
 harita += [(f'/{p}', None) for p in ('demo.html', 'yasal/kvkk.html', 'yasal/gizlilik.html', 'yasal/kullanim-sartlari.html')]
+sayfa('/404.html', 'Sayfa Bulunamadı | Koza Ajans', 'Aradığınız sayfa taşınmış ya da kaldırılmış olabilir.',
+      '<h1>Bu sayfayı bulamadık</h1><p class="giris">Adres değişmiş ya da yanlış yazılmış olabilir.</p><p><a href="/">Ana sayfaya dönün</a> ya da <a href="/hizmetler/">hizmetlerimize</a> bakın.</p>',
+      dizin=False, dosya='404.html')
 yaz('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'<url><loc>{ALAN}{y}</loc>{f"<lastmod>{t}</lastmod>" if t else ""}</url>\n' for y, t in harita) + '</urlset>\n')
 yaz('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {ALAN}/sitemap.xml\n')
