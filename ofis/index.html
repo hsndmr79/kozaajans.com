@@ -3280,10 +3280,10 @@ setInterval(() => {
   const dolu = new Set(Object.values(kisiler).map(k => k.gezHedef).filter(Boolean));
   let gezen = Object.values(kisiler).filter(k => k.yer === 'gez' || (k.yer === 'mola' && k.yol.length && k.gezDonus)).length;
   Object.values(kisiler).forEach(k => {
-    if (k.a.id === 'umay' || k.a.id === 'sekreter' || !['bosta', 'bitti'].includes(k.durum) || k.yol.length || !['mola', 'gez'].includes(k.yer)) return;
+    if (k.a.id === 'sekreter' || !['bosta', 'bitti'].includes(k.durum) || k.yol.length || !['mola', 'gez'].includes(k.yer)) return;
     if (!k.gezZaman){ k.gezZaman = performance.now() + 4000 + Math.random()*20000; return; }
     if (performance.now() < k.gezZaman) return;
-    if (k.yer === 'mola' && (gezen >= gezSinir || Math.random() < .5)){ k.gezZaman = performance.now() + 20000 + Math.random()*40000; return; }   // sıra yoksa oturmaya devam
+    if (k.yer === 'mola' && k.a.id !== 'umay' && (gezen >= gezSinir || Math.random() < .5)){ k.gezZaman = performance.now() + 20000 + Math.random()*40000; return; }   // sıra yoksa oturmaya devam
     k.gezZaman = performance.now() + 18000 + Math.random()*25000;          // bir yerde 18-43 sn kalır
     const bos = GEZ_NOKTA.filter(n => !dolu.has(n) && n !== k.gezHedef);
     const hedef = k.yer === 'gez' && (Math.random() < .5 || gezen > gezSinir) ? null : bos[Math.floor(Math.random()*bos.length)];   // 1-2 durak sonra mola yerine döner
@@ -3717,6 +3717,19 @@ const BALON = {calisiyor:'•••', onay:'!', sira:'!', bitti:'✓', bosta:'�
 let oncekiDemo = null, oncekiOnay = null, oncekiTalep = null;
 // Deneme: ?deneme=toplanti toplantı sahnesini zorlar (yalnızca ekran, dosya değişmez)
 const DENEME = Object.fromEntries((new URLSearchParams(location.search).get('deneme') || '').split(',').filter(Boolean).map(x => [x, true]));
+// Yayındaki site: ofis bilgisayarı yalnızca "kim çalışıyor" bilgisini ve genel iş etiketini bu dosyaya yazar. Dosya yoksa ofis eskisi gibi çalışır.
+const CANLI_ADRES = ['127.0.0.1', 'localhost'].includes(location.hostname) ? '/kayitlar/canli.json' : 'https://raw.githubusercontent.com/hsndmr79/kozaajans.com/ofis-durum/canli.json';
+let yayinSon = null, yayinZaman = -1e9;
+async function yayinDurumu(){
+  if (performance.now() - yayinZaman < 60000) return yayinSon;
+  yayinZaman = performance.now();
+  try {
+    const y = await fetch(CANLI_ADRES), j = y.ok ? await y.json() : null, ids = Array.isArray(j?.calisan) ? j.calisan : null;
+    if (!ids || (ids.length && Date.now() - j.zaman*1000 > 3*36e5)) yayinSon = null;   // 3 saatten eski "çalışıyor" bilgisi gösterilmez (bilgisayar kapanmış olabilir)
+    else yayinSon = {ajanlar:Object.fromEntries(Object.keys(kisiler).map(id => [id, ids.includes(id) ? {durum:'calisiyor', is:id === 'umay' ? String(j.is || '').slice(0, 40) : ''} : {durum:'bosta', is:''}]))};
+  } catch { yayinSon = null; }
+  return yayinSon;
+}
 async function yenile(){
   try{
     const d = await Promise.reject();
@@ -3754,7 +3767,7 @@ async function yenile(){
       return `<div class="madde ${c}"><i>${t.tamam === true ? '✓' : t.tamam === false ? '✕' : '?'}</i><span>${kacis(t.ad)}</span></div>`;
     }).join('');
   }catch(e){
-    nobetUygula(null); EKRAN_VERI.sayi = null; ekranlariYaz();   // yayındaki sitede iş verisi yok: ofis yine çalışır, pano iş akışını anlatır
+    nobetUygula(await yayinDurumu()); EKRAN_VERI.sayi = null; ekranlariYaz();   // yayındaki sitede iş verisi yok: ofis yine çalışır, pano iş akışını anlatır
   }
 }
 // ================= 7/24 anlatımı: üst satır, gezdirme turu, örnek işler, hava, ortam sesi =================
@@ -3771,8 +3784,8 @@ const _id = i => document.getElementById(i);
 const isBasinda = (s, id) => ['calisiyor', 'onay', 'sira'].includes(s) || !fikirde(id);
 function nobetUygula(d){
   const toplanti = DENEME.toplanti || d?.toplanti === true || d?.asama === 'kontrol' || d?.ajanlar.yonetici?.durum === 'sira'; document.body.classList.toggle('toplantida', !!toplanti);
-  Object.values(kisiler).forEach(k => { const s = d?.ajanlar[k.a.id] || {durum:'bosta', is:''}, id = k.a.id, masada = isBasinda(s.durum, id); k.durum = s.durum; k.is = s.is || ''; k.masada = masada;
-    const g = ['onay', 'sira'].includes(s.durum) ? s.durum : masada ? 'calisiyor' : 'bosta'; k.bln.className = 'bln ' + g; k.bln.textContent = BALON[g]; yerDegistir(k, toplanti && TOPLANTI[id] ? 'toplanti' : masada ? 'masa' : 'mola'); });
+  Object.values(kisiler).forEach(k => { const s = d?.ajanlar[k.a.id] || {durum:'bosta', is:''}, id = k.a.id, masada = id === 'umay' && d ? s.durum === 'calisiyor' : isBasinda(s.durum, id); k.durum = s.durum; k.is = s.is || ''; k.masada = masada;
+    const g = ['onay', 'sira'].includes(s.durum) ? s.durum : masada ? 'calisiyor' : 'bosta'; k.bln.className = 'bln ' + g; k.bln.textContent = id === 'umay' && masada && s.is ? s.is : BALON[g]; yerDegistir(k, toplanti && TOPLANTI[id] ? 'toplanti' : masada ? 'masa' : 'mola'); });
   kartDurum();
   const yz = _id('canliYazi'), n = Object.values(kisiler).filter(k => k.masada).length; _id('canliNokta').className = 'nokta acik'; yz.textContent = innerWidth < 768 ? '7/24 açık' : `7/24 açık · ${n} ajan masasında`; yz.title = d?.vardiya?.aktif ? `Üretim vardiyası sürüyor · son hareket ${d.vardiya.son}` : 'Dijital ofis: yapay zekâ ajanları gece gündüz görevde';
 }
