@@ -174,9 +174,11 @@ for h in HIZMETLER:
     son = [y for y in yazilar if y['kategori'] == h['kat']][:3]
     g = (iz + f'<article class="hizmet"><h1>{e(h["h1"])}</h1><p class="giris">{e(h["giris"][0])}</p><p>{e(h["giris"][1])}</p>'
          f'<p><a class="dugme" href="/#iletisim" data-sohbet-ac>{"Ücretsiz demo iste" if h["slug"] == "web-sitesi" else "İşinizi anlatın"}</a></p>'
-         f'<video class="kapak" controls playsinline preload="none" poster="{resim}" width="960" height="540" aria-label="{e(h["ad"])} hizmetini anlatan kısa film"><source src="/varliklar/hizmetler/{h["video"]}.mp4?v=20261225k" type="video/mp4"></video>'
-         '<p class="tarih">Umay bir yapay zekâ karakteridir, sesi yapay zekâ ile üretilmiştir.</p>'
-         '<h2>Neler yapıyoruz?</h2><ul class="kapsam">' + ''.join(f'<li><b>{e(a)}</b>{e(b)}</li>' for a, b in h['kapsam']) + '</ul>'
+         + (f'<video class="kapak" controls playsinline preload="none" poster="{resim}" width="960" height="540" aria-label="{e(h["ad"])} hizmetini anlatan kısa film"><source src="/varliklar/hizmetler/{h["video"]}.mp4?v=20261225k" type="video/mp4"></video>'
+            '<p class="tarih">Umay bir yapay zekâ karakteridir, sesi yapay zekâ ile üretilmiştir.</p>'
+            if (KOK / f'varliklar/hizmetler/{h["video"]}.mp4').exists() else f'<img class="kapak" src="{resim}" alt="" width="960" height="540">')
+         + ''.join(f'<h2>{e(a)}</h2><p>{e(b)}</p>' for a, b in h.get('onem', []))
+         + '<h2>Neler yapıyoruz?</h2><ul class="kapsam">' + ''.join(f'<li><b>{e(a)}</b>{e(b)}</li>' for a, b in h['kapsam']) + '</ul>'
          '<h2>Nasıl çalışıyoruz?</h2><ol><li><b>Bize yazın.</b> İşinizi ve ne istediğinizi anlatın.</li><li><b>Önce görün.</b> '
          + ('Ücretsiz demo sitenizi hazırlarız.' if h['slug'] == 'web-sitesi' else 'Planı ve teklifi işe başlamadan önce siz görürsünüz.')
          + '</li><li><b>Onaylayın.</b> Onay verdiğiniz işi teslim ederiz. Her işi teslimden önce ekibimiz kontrol eder.</li></ol>'
