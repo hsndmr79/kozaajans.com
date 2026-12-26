@@ -656,7 +656,7 @@ function tablo(x, z, {tur, w = .7, h = .9, yon = 0, y = 1.65, cerceve = M.koyuAh
 }
 tablo(-12.85, -7.6, {tur:'soyut', yon:Math.PI/2});                       // CEO odası
 // Atatürk portresi (yağlı boya, varak çerçeve) ve Türk bayrağı (ölçülere uygun, kodla çizilir)
-const ataturkDoku = new THREE.TextureLoader().load('/karakterler/ataturk.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; });
+const ataturkDoku = new THREE.TextureLoader().load('/karakterler/ataturk.webp', t => { t.colorSpace = THREE.SRGBColorSpace; });
 const ataturkDokuYukle = yol => new THREE.TextureLoader().load(yol, t => { t.colorSpace = THREE.SRGBColorSpace; });
 function ataturkTablo(x, y, z, {w = .9, yon = 0, oran = 4/3, harita = ataturkDoku} = {}){
   const h = w*oran, g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = yon; sahne.add(g);
@@ -2178,7 +2178,7 @@ const ustKat = new THREE.Group(); ustKat.position.z = -KAYMA; sahne.add(ustKat);
     kutu(.06, .05, L, M.metal, -11.58, UST/2 + .97, mz).rotation.x = a;
     kutu(1.0, .05, .6, M.koyuAhsap, -12.1, UST - .025, .25); }
   // ---- zemin kat duvarı: Atatürk posteri (kalpaklı, Patron'un seçtiği) ve iki yanında Türk bayrağı ----
-  ataturkTablo(-.6, 2.12, .26, {w:.98, oran:16/9, harita:ataturkDokuYukle('/karakterler/ataturk-zemin.jpg')});
+  ataturkTablo(-.6, 2.12, .26, {w:.98, oran:16/9, harita:ataturkDokuYukle('/karakterler/ataturk-zemin.webp')});
   duvarBayragi(-2.75, 2.2, .26, {w:2.0}); duvarBayragi(1.4, 2.2, .26, {w:1.6});
   isikliYazi(['Vatanın her karış toprağı vatandaş kanıyla', 'ıslanmadıkça terk olunamaz.'], -.6, .66, .27, 4.2);
   // ---- asansörler: kabin görünmez; her durakta kapı, çağırma düğmesi ve kat numarası (lobide duvara gömülü, 1.–2. katta cam kule) ----
@@ -2207,7 +2207,7 @@ const ustKat = new THREE.Group(); ustKat.position.z = -KAYMA; sahne.add(ustKat);
   { const bas = sahne.children.length, WZ = -10.72, h = UST - .3, y = UST + h/2;
     kutu(15.65, h, .2, M.duvar, -5.175, y, WZ); kutu(8.75, h, .2, M.duvar, 8.625, y, WZ); kutu(1.7, h - 2.5, .2, M.duvar, 3.45, UST + 2.5 + (h - 2.5)/2, WZ);
     kutu(15.65, .1, .03, M.supurgelik, -5.175, UST + .05, WZ + .11, {golge:false}); kutu(8.75, .1, .03, M.supurgelik, 8.625, UST + .05, WZ + .11, {golge:false});
-    ataturkTablo(-4.2, UST + 1.82, WZ + .1, {w:1.28, oran:1972/1440, harita:ataturkDokuYukle('/karakterler/ataturk-harf.jpg')});   // Harf Devrimi, Kayseri 20 Eylül 1928 (kamu malı)
+    ataturkTablo(-4.2, UST + 1.82, WZ + .1, {w:1.28, oran:1972/1440, harita:ataturkDokuYukle('/karakterler/ataturk-harf.webp')});   // Harf Devrimi, Kayseri 20 Eylül 1928 (kamu malı)
     duvarBayragi(-1.4, UST + 1.95, WZ + .15, {w:2.0}); duvarBayragi(-7.0, UST + 1.95, WZ + .15, {w:2.0});
     isikliYazi(['Öğretmenler! Yeni nesil sizin eseriniz olacaktır.'], -4.2, UST + .5, WZ + .11, 5.2);
     kutu(9.8, .04, .04, neonMat, -4.2, UST + 2.85, WZ + .12, {golge:false});

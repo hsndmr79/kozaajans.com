@@ -177,6 +177,8 @@
   .ofis-izgara{display:grid;grid-template-columns:1fr;gap:18px}
   .kare{border-radius:var(--r);overflow:hidden;background:#2A3A5C;position:relative}
   .kare video{width:100%;aspect-ratio:16/9;object-fit:cover}
+  /* açılış videosunun kapağı: telefona küçük boyu iner */
+  .ekran #anaVideo{background:#2A3A5C url(/varliklar/video/ofis-tur-dar.webp) center/cover} @media(min-width:768px){ .ekran #anaVideo{background-image:url(/varliklar/video/ofis-tur.webp)} }
   .kare figcaption{position:absolute;left:12px;bottom:12px;background:rgba(30,42,68,.85);font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px}
   .ekip{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
   .kisi{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 16px 6px 6px}
@@ -293,8 +295,9 @@
 
       <figure class="ekran" style="margin:0">
         <div class="cubuk" aria-hidden="true"><i></i><i></i><i></i><b>kozaajans.com/ofis</b></div>
-        <video id="anaVideo" autoplay muted loop playsinline preload="metadata" poster="/varliklar/video/ofis-tur.jpg" width="1120" height="630"
+        <video id="anaVideo" autoplay muted loop playsinline preload="metadata" width="1120" height="630"
                aria-label="Koza Ajans'ın 3D sanal ofisinde kısa bir tur: lobi, üretim ekibi, Umay'ın odası ve toplantı odası">
+          <source src="/varliklar/video/ofis-tur-dar.mp4" type="video/mp4" media="(max-width:767px)">
           <source src="/varliklar/video/ofis-tur.mp4" type="video/mp4">
         </video>
         <span class="canli">7/24 AÇIK OFİS</span>
@@ -492,12 +495,12 @@
       </div>
       <div class="ofis-izgara">
         <figure class="kare belir" style="margin:0">
-          <video autoplay muted loop playsinline preload="none" poster="/varliklar/video/ofis-lobi.jpg" width="960" height="540" data-tembel aria-label="Lobide sekreter Defne ziyaretçileri karşılıyor">
+          <video autoplay muted loop playsinline preload="none" data-kapak="/varliklar/video/ofis-lobi.webp" width="960" height="540" data-tembel aria-label="Lobide sekreter Defne ziyaretçileri karşılıyor">
             <source data-src="/varliklar/video/ofis-lobi.mp4" type="video/mp4"></video>
           <figcaption>Lobi · Defne sizi karşılar</figcaption>
         </figure>
         <figure class="kare belir" style="margin:0">
-          <video autoplay muted loop playsinline preload="none" poster="/varliklar/video/ofis-uretim.jpg" width="960" height="540" data-tembel aria-label="Üretim katında ajanlar masalarında çalışıyor">
+          <video autoplay muted loop playsinline preload="none" data-kapak="/varliklar/video/ofis-uretim.webp" width="960" height="540" data-tembel aria-label="Üretim katında ajanlar masalarında çalışıyor">
             <source data-src="/varliklar/video/ofis-uretim.mp4" type="video/mp4"></video>
           <figcaption>Üretim katı · İşiniz burada hazırlanır</figcaption>
         </figure>
@@ -613,6 +616,7 @@
   };
   // Kapak resmi karta yaklaşınca yüklenir
   const kapakGoz = new IntersectionObserver(g => g.forEach(e => { if (e.isIntersecting) { e.target.poster = e.target.dataset.kapak; kapakGoz.unobserve(e.target); } }), {rootMargin:'500px'});
+  document.querySelectorAll('video[data-tembel][data-kapak]').forEach(v => { if (matchMedia('(max-width:767px)').matches) v.dataset.kapak = v.dataset.kapak.replace('.webp', '-dar.webp'); kapakGoz.observe(v); });
   document.querySelectorAll('[data-video]').forEach(kart => {
     const yol = '/varliklar/' + kart.dataset.video, ad = kart.querySelector('h3,h4').textContent, kapak = kart.querySelector('.kapak'), proje = kart.classList.contains('proje');
     const v = document.createElement('video');
