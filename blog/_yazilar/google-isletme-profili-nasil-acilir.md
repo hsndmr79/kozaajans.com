@@ -5,6 +5,7 @@ url: google-isletme-profili-nasil-acilir
 kategori: google-seo
 etiketler: [adım adım, müşteri kazanma]
 tarih: 2026-12-26
+guncelleme: 2026-12-26
 hedef_arama: google işletme hesabı açma
 gorsel_alt: Harita üzerinde bir dükkân işareti ve Google işletme hesabı açma başlığı
 kaynaklar:
@@ -12,6 +13,7 @@ kaynaklar:
   - https://support.google.com/business/answer/7107242?hl=tr
   - https://support.google.com/business/answer/3038177?hl=tr
   - https://support.google.com/business/answer/3039617?hl=tr
+  - https://support.google.com/business/answer/4566671?hl=tr
 ---
 Google işletme hesabı açma işi ücretsizdir ve business.google.com/add adresinden yapılır. İşletme bilgilerinizi girersiniz, sonra işletmenin size ait olduğunu doğrularsınız. Onaydan sonra dükkânınız Google Arama'da ve Haritalar'da görünebilir.
 
@@ -89,7 +91,7 @@ Aynı Google hesabıyla giriş yapıp işletmenizin adını aratın. Düzenleme 
 - **Fotoğraf:** Dış cephe fotoğrafı ekleyin. Müşteri kapıyı kolay bulur.
 - **Hizmetler:** Yaptığınız işleri tek tek yazın.
 
-Örnek bir açıklama: "Çarşı içinde paça, fermuar ve ceket tadilatı yapıyoruz. Hafta içi ve cumartesi açığız. Acil işler için telefonla sorabilirsiniz." Kısa, doğru ve abartısız.
+Örnek bir açıklama: "Çarşı içinde paça, fermuar ve ceket tadilatı yapıyoruz. Hafta içi ve cumartesi açığız. Acil işler için telefonla sorabilirsiniz." Bu metin 128 karakter. Sınırın beşte birinden azıyla iş, saat ve iletişim anlatılıyor.
 
 ## En sık yapılan hatalar neler?
 
@@ -112,8 +114,20 @@ Google [işletme adına pazarlama sözü eklenmesine](https://support.google.com
 
 **Dükkânım yok, eve servis yapıyorum. Açabilir miyim?** Müşterinin yanına giden işletmeler açabilir. Adres gizlenir, hizmet bölgesi yazılır.
 
+## Bu yazıyı nasıl hazırladık?
+
+Adımları ve kuralları Aralık 2026'da Google'ın kendi yardım sayfalarından okuduk. Yıldız Terzi örnek bir addır, açıklama metnini biz yazdık. Yazı yapay zekâ desteğiyle hazırlandı, yayınını Koza Ajans onayladı.
+
 ## Sonraki adım
 
 Profil, müşterinin sizi bulmasını sağlar. Site ise ne yaptığınızı anlatır. İkisini birlikte düşünmek için [SEO çalışmamıza](/hizmetler/seo-calismasi/) ve [web sitesi hizmetimize](/hizmetler/web-sitesi/) bakabilirsiniz.
 
 [Ücretsiz demo sitenizi isteyin](/#iletisim), beğenmezseniz hiçbir yükümlülüğünüz olmaz.
+
+## Kaynaklar
+
+- [Google İşletme Profili Yardım, işletme ekleme ve sahiplenme](https://support.google.com/business/answer/2911778?hl=tr)
+- [Google İşletme Profili Yardım, işletme doğrulama](https://support.google.com/business/answer/7107242?hl=tr)
+- [Google İşletme Profili Yardım, işletme bilgisi kuralları](https://support.google.com/business/answer/3038177?hl=tr)
+- [Google İşletme Profili Yardım, profili düzenleme](https://support.google.com/business/answer/3039617?hl=tr)
+- [Google İşletme Profili Yardım, sahiplik isteme](https://support.google.com/business/answer/4566671?hl=tr)
