@@ -186,7 +186,7 @@ for h in HIZMETLER:
          + f'<h2>Birlikte işe yarayan hizmetler</h2><div class="kartlar">{"".join(hkart(SLUGLA[s]) for s in h["ilgili"])}</div>')
     sayfa(yol, h['baslik'], h['aciklama'], g, [ld, izld], resim, (960, 540), sohbet=True)
 iz, izld = yol_izi(('Ana sayfa', '/'), ('Hizmetler', '/hizmetler/'))
-sayfa('/hizmetler/', 'Web Sitesi, SEO ve Sosyal Medya Hizmetleri | Koza Ajans', "Türkiye genelinde işletmelere, kurumlara ve esnafa web sitesi, SEO, sosyal medya, tanıtım filmi, grafik tasarım ve metin hizmetleri. Her birini ayrıntısıyla inceleyin.",
+sayfa('/hizmetler/', 'Web Sitesi, SEO ve Sosyal Medya Hizmetleri | Koza Ajans', "Türkiye genelinde işletmelere, kurumlara ve esnafa web sitesi, SEO, sosyal medya, otomasyon, tanıtım filmi, grafik tasarım ve metin hizmetleri. Her birini ayrıntısıyla inceleyin.",
       iz + '<h1>Hizmetlerimiz</h1><p class="giris">Esnafa, işletmelere ve resmî kurumlara dijital hizmetler. Size uygun olanı seçin, ayrıntısını kendi sayfasında okuyun.</p><div class="kartlar">' + ''.join(map(hkart, HIZMETLER)) + '</div>' + CAGRI, [izld], sohbet=True)
 
 # ---------- Elle hazırlanan sayfaların SEO alanları (tekrar çalıştırmak zarar vermez) ----------
