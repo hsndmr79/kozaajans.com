@@ -10,3 +10,4 @@ python3 araclar/site.py
 - Blog yazısı: `blog/_yazilar/<adres>.md`, kapak `blog/gorseller/<adres>.jpg` (1200×630)
 - Hizmet metni: `araclar/hizmetler.py`
 - Bu depo herkese açıktır. Onaylanmamış taslak, şifre ya da müşteri bilgisi koymayın.
+- `googlea3bd839dd47b22b2.html`: Search Console doğrulaması, silinmez
