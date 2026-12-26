@@ -197,6 +197,7 @@
   .dizi img{width:100%;aspect-ratio:16/9;object-fit:cover}
   .dizi div{padding:18px 20px 20px} .dizi p{color:var(--soluk);font-size:.94rem} .dizi h3{margin:4px 0 6px}
 
+  .filmler{display:grid;grid-template-columns:1fr;gap:20px} .film-kart{background:#fff;border:1px solid var(--cizgi);border-radius:var(--r);overflow:hidden} .film{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#1E2A44} .film-kart .yazi{padding:20px 22px 24px} .film-kart p{color:var(--soluk);margin-top:8px} .film-not{color:var(--soluk);font-size:.92rem;margin-top:18px}
   .biz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px 48px} .biz p{color:var(--soluk);margin-top:8px}
   .nedenler{display:grid;grid-template-columns:1fr;gap:16px}
   .neden{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:var(--r);background:var(--ipek)}
@@ -222,6 +223,7 @@
   @media (min-width:720px){
     .adimlar{grid-template-columns:repeat(3,1fr)}
     .ofis-izgara{grid-template-columns:1fr 1fr}
+    .filmler{grid-template-columns:repeat(3,1fr)}
     .nedenler,.hizmetler,.projeler,.kapsam{grid-template-columns:1fr 1fr}
     .hizmet.tam{grid-column:1/-1} .hizmetler{grid-auto-flow:dense} .hizmet.genis{grid-column:1/-1} .hizmet.genis .kapak{aspect-ratio:21/9}
 
@@ -324,6 +326,30 @@
         <div><h3>Hizmetlerimiz</h3><p>Web sitesi, SEO, sosyal medya yönetimi, profesyonel kurumsal kimlik çalışması, otomasyon, tanıtım ve reklam filmi, grafik tasarım, metin ve blog, soru cevap asistanı, mobil uygulama.</p></div>
         <div><h3>Markalarımız</h3><p>Umay Ablam, Umay Akademi, Umay Konuşuyor, Umay Dijital Asistan, Ludora ve Ucuzcu Bakkal.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- Hikâye, misyon, vizyon: film değişince aynı adla koyup ?v= sayısını artırın -->
+  <section id="hikayemiz" aria-labelledby="hikayeBaslik">
+    <div class="kap">
+      <div class="bolum-bas belir">
+        <h2 id="hikayeBaslik">Yarım kalan bir hayalden bugüne</h2>
+      </div>
+      <div class="filmler">
+        <article class="film-kart belir">
+          <video class="film" controls playsinline preload="none" width="720" height="1280" data-tembel data-kapak="/varliklar/hikaye/hikayemiz.jpg" aria-label="Hikâyemiz filmi"><source src="/varliklar/hikaye/hikayemiz.mp4?v=1" type="video/mp4"></video>
+          <div class="yazi"><h3>Hikâyemiz</h3><p>Bir hayal üç kez yarım kaldı. Birincisinde imkân yoktu, teknoloji de hazır değildi. İkincisinde kimse inanmadı. Üçüncüsünde iş çok yoğundu, zaman yetmedi. Ama o defter hiç kapanmadı.</p><p>Dördüncüsünde Umay geldi. Şimdi bir esnafın işini görünür yapıyoruz, bir çocuğa anlamadığı dersi yeniden anlatıyoruz. Çünkü yarım kalmak nedir, biliyoruz.</p><p><b>Peki senin hikâyen ne?</b></p></div>
+        </article>
+        <article class="film-kart belir">
+          <video class="film" controls playsinline preload="none" width="720" height="1280" data-tembel data-kapak="/varliklar/hikaye/misyon.jpg" aria-label="Misyonumuz filmi"><source src="/varliklar/hikaye/misyon.mp4?v=1" type="video/mp4"></video>
+          <div class="yazi"><h3>Misyonumuz</h3><p>Kimseyi işiyle ve hayaliyle yalnız bırakmamak.</p></div>
+        </article>
+        <article class="film-kart belir">
+          <video class="film" controls playsinline preload="none" width="720" height="1280" data-tembel data-kapak="/varliklar/hikaye/vizyon.jpg" aria-label="Vizyonumuz filmi"><source src="/varliklar/hikaye/vizyon.mp4?v=1" type="video/mp4"></video>
+          <div class="yazi"><h3>Vizyonumuz</h3><p>Her esnafın anlatacak bir hikâyesi, her çocuğun inanacak bir yarını olsun.</p></div>
+        </article>
+      </div>
+      <p class="film-not">Filmlerdeki ses ve görüntüler yapay zekâ ile üretildi.</p>
     </div>
   </section>
 
@@ -660,6 +686,10 @@
   pencere.onclick = e => { if (e.target === pencere) pencere.close(); };
   pencere.addEventListener('close', () => { if (pencere.open) return; pencere.querySelector('iframe')?.remove(); film.pause(); film.removeAttribute('src'); film.load(); });
 
+  // Hikâye filmlerinden biri başlayınca ötekiler durur
+  const filmler = [...document.querySelectorAll('.film')];
+  filmler.forEach(v => v.addEventListener('play', () => filmler.forEach(d => { if (d !== v) d.pause(); })));
+
   // Bilgisayardaki denemede eğitim bağlantıları yerel kopyayı açar
   if (['127.0.0.1','localhost'].includes(location.hostname)) document.querySelectorAll('a[href^="https://egitim.kozaajans.com/"]').forEach(a => { a.href = a.href.replace('https://egitim.kozaajans.com/', '/akademi/'); });
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -674,7 +704,7 @@
       } else el.pause();
     }
   }), {rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.belir, video').forEach(el => io.observe(el));
+  document.querySelectorAll('.belir, video:not(.film)').forEach(el => io.observe(el));
 
   // Hareket azaltma tercihinde videolar durur, yalnızca kapak resmi görünür
   const ana = document.getElementById('anaVideo'), dur = document.getElementById('durdur');
