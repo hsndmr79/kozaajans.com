@@ -64,6 +64,7 @@ export async function kalabalikKur(THREE, {G, MOBIL, SAKIN, tohum, ZEMIN, dolu, 
         float al = uAl*smoothstep(-.85, -.45, sin(uT*(.5 + .4*g) + f*30.)), se = clamp(uSe*1.5 - .5*f, 0., 1.)*smoothstep(.55 - uSe*1.2, .95 - uSe*1.2, sin(uT*(.55 + .5*f) + g*37.));
         transformed = mix(transformed, mix(q2, q3, .5 + .5*sin(uT*(7.5 + 4.5*g) + f*50.)), al*(1. - se)); transformed = mix(transformed, mix(q4, q5, .5 + .5*sin(uT*(3.8 + 2.4*f) + g*50.)), se);
         float dans = uDa*(.55 + .45*g), vur = uVur*3.14159 + (f - .5)*.7; transformed.x += transformed.y*(sin(uT*(.6 + .5*f) + g*20.)*.018 + sin(vur*.5)*.06*dans); transformed.z += transformed.y*sin(uT*(.45 + .4*g) + f*20.)*.014;
+        { float yan = step(0., position.x)*2. - 1., kalk = max(0., yan*sin(vur))*uDa, alt = 1. - smoothstep(.03, .42, position.y); transformed.y += kalk*.12*alt; transformed.z += kalk*.07*alt*smoothstep(.0, .2, position.y + .1); }   // ayaklar sırayla kalkıp vuruşta yere basar
         transformed.y += abs(sin(vur))*.05*dans + se*step(.45, g)*abs(sin(uT*(4.4 + 1.6*f) + f*9.))*.13;
         { vec3 w = (modelMatrix*instanceMatrix*vec4(0., 0., 0., 1.)).xyz; if (distance(w.xz, uKam.xz) < 1.7 && uKam.y - w.y < 2.4) transformed *= 0.; }   // kameranın önünü kapatan kişi gizlenir`);
       s.fragmentShader = 'varying float vTon;\n' + s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>

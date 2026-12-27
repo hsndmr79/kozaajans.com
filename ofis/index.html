@@ -2801,7 +2801,7 @@ function pozUygula(k, t, dt){
   POZ_AD.forEach(a => h[a] = 0);
   if (k.poz === 'oturuyor' || k.otur > .5) oturPoz(k, h, t, dt); else ayaktaPoz(k, h, t, dt);
   // bacaklar oturma oranıyla açılır; kalkarken gövde öne eğilir
-  const f = k.ilkPoz ? 1 : 1 - Math.exp(-dt*7); k.ilkPoz = false;
+  const f = k.ilkPoz ? 1 : 1 - Math.exp(-dt*(k.cevik || 7)); k.ilkPoz = false;
   POZ_AD.forEach(a => s[a] += (h[a] - s[a])*f);
   for (const i of [0, 1]){ const ayakta = k.poz !== 'oturuyor' && k.otur <= .5; if (k.otur > 0 && k.otur < 1){ s['u' + i] = lerp(ayakta ? h['u' + i] : 0, ayakta ? -1.5 : h['u' + i], o); s['d' + i] = lerp(ayakta ? h['d' + i] : 0, ayakta ? 1.5 : h['d' + i], o); s['a' + i] = lerp(ayakta ? h['a' + i] : 0, ayakta ? 0 : h['a' + i], o); } }
   const egil = Math.sin(k.otur*Math.PI);
