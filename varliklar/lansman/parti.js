@@ -3,11 +3,11 @@ import {alkisla, sevin} from './kalabalik.js';
 // Lansman gecesi çalışanların partisi: bina önünde pist, DJ, ikram, içecek, fotoğraf ve oturma köşesi, dans ve halay.
 // Lansman gibi yalnız T'ye bağlıdır; her cihazda aynı anda aynı şey görünür.
 const BAS = 231;   // havai fişeğin bitişi: konuşmanın süresinden hesaplanır (KARARMA + 92)
-export const PARTI = {bas:BAS, tesekkur:BAS + 1, kes:BAS + 16, isinma:BAS + 36, dans:BAS + 43, halay:BAS + 103, eglence:BAS + 223, sakin:BAS + 239, son:7200};   // dans 1, halay 2 dakika; halay biterken gece kapanır
+export const PARTI = {bas:BAS, tesekkur:BAS + 1, kes:BAS + 16, dansMuzik:BAS + 19.4, isinma:BAS + 36, dans:BAS + 43, halay:BAS + 103, eglence:BAS + 223, sakin:BAS + 239, son:7200};   // dans 1, halay 2 dakika; halay biterken gece kapanır
 export const katla = T => T;
 export const TESEKKUR = [[BAS + 1.5, 'Bu akşam masalar boş, çünkü bu ofisi birlikte kurduk.'], [BAS + 5.6, 'Başta kurucumuza, emeği geçen bütün ajanlarımıza teşekkür ederim.'], [BAS + 11, 'Birazdan pastamızı keseceğiz, sonra pist sizin.'], [BAS + 20.2, 'Kozamızdan güzel işler çıksın!']];
 // Umay halayın başında, oyunu bırakmadan teşekkür eder
-export const VEDA = [[PARTI.halay + 78, 'Bu gece aramıza katılan herkese yürekten teşekkür ederim!'], [PARTI.halay + 84, 'Ekranı başında izleyen, yorum yazan, halayımıza katılan herkes… iyi ki geldiniz!'], [PARTI.halay + 107, 'Kapımız 7/24 açık. İyi geceler, sağlıcakla kalın!']];
+export const VEDA = [[PARTI.halay + 78, 'Bu gece açılışımıza gelen herkese yürekten teşekkür ederim!'], [PARTI.halay + 84, 'Ekranı başında izleyen, yorum yazan, aramıza katılan herkes… iyi ki geldiniz!'], [PARTI.halay + 107, 'Kapımız 7/24 açık. İyi geceler, sağlıcakla kalın!']];
 // Konukların alkışı: [başlangıç, süre, güç, kayıt]. Konuşma ve kurdele alkışlarını lansman.js ekler, sesi de o çalar; eller de bu saatlerde çırpılır.
 export const ALKIS = [[BAS + 10, 3.5, .55, 'alkis'], [PARTI.kes - .6, 3.8, .6, 'alkis'], [PARTI.kes + 3.2, 15.5, 1.1, 'cosku'], [PARTI.halay - 1, 8, .8, 'cosku'], [PARTI.halay + 92, 9, .7, 'cosku'], [PARTI.eglence - 1.5, 15.5, 1.15, 'cosku']];
 export const alkisVar = T => ALKIS.some(([b, s, , k]) => !k.startsWith('gulme') && T >= b && T < b + s - 1);
@@ -35,7 +35,7 @@ const G0 = {
 const DANS = {umay:[-.45, 18.5, .15], kurucu:[.5, 18.55, -.15], sekreter:[-1.55, 18.75, .5], 'vardiya-sefi':[-2.45, 17.5, .7], 'pazarlama-uzmani':[2.45, 17.5, -.6], 'vitrin-ustasi':[1.6, 18.7, -.5], grafiker:[-.85, 17.2, .15], arastirmaci:[.9, 17.15, -.2], 'metin-yazari':[-2.35, 19.95, 1.9], 'e-kitap-yazari':[-.7, 20.05, 2.8], takipci:[.95, 20.1, -2.7]};
 const HALAY = ['umay', 'kurucu', 'pazarlama-uzmani', 'sekreter', 'vardiya-sefi', 'vitrin-ustasi', 'grafiker', 'arastirmaci', 'yonetici', 'metin-yazari', 'takipci', 'e-kitap-yazari', 'satis-asistani'];
 const TUR = {yonetici:[[2.4, 20.7], [5.2, 20.9], [-3.4, 20.9], [-5.8, 20.3]], 'video-ustasi':[[4.6, 21.4], [-4.7, 21.4], [4.9, 19.4], [-4.9, 20.2]]};
-export const ritim = T => T < PARTI.isinma ? [PARTI.bas, 100] : T < PARTI.dans ? [PARTI.isinma, 100] : T < PARTI.halay ? [PARTI.dans, 124] : T < PARTI.eglence ? [PARTI.halay, 108] : T < PARTI.sakin ? [PARTI.halay, 108] : [PARTI.sakin, 92];
+export const ritim = T => T < PARTI.dansMuzik ? [PARTI.bas, 100] : T < PARTI.dans ? [PARTI.dansMuzik, 124] : T < PARTI.halay ? [PARTI.dansMuzik, 124] : T < PARTI.eglence ? [PARTI.halay, 108] : T < PARTI.sakin ? [PARTI.halay, 108] : [PARTI.sakin, 92];
 export const vurus = T => { const [b, h] = ritim(T); return (T - b)*h/60; };
 export const danslaMi = T => T >= PARTI.dans && T < PARTI.halay, halayMi = T => T >= PARTI.halay && T < PARTI.eglence;
 
@@ -171,6 +171,7 @@ export function partiMuzik(s, T, {nota, hisirti}){
   const [bas, h] = ritim(T), sek = 30/h, t0 = s.x.currentTime - T, son = Math.floor((T + 1.2 - bas)/sek); if (s.pb !== bas){ s.pb = bas; s.pa = son - 1; } if (Math.abs(son - s.pa) > 12) s.pa = son - 1;
   while (s.pa < son){ const i = ++s.pa, t = t0 + bas + i*sek, b = ((i % 8) + 8) % 8, o = Math.floor(i/8); if (t < s.x.currentTime || i < 0) continue; const vur = (g = .4) => { nota(s, 54, t, .2, g, 'sine', 190); }, zil = g => hisirti(s, t, .045, g, 'highpass', 7000, 8000), trm = g => hisirti(s, t, .13, g, 'bandpass', 1800, 1400);
     if (halayMi(T)){ if (!s.halayVar && b % 2 === 0) nota(s, b % 4 ? 90 : 66, t, .3, .5, 'sine', 240); continue; }   // davul ve zurna kayıttan gelir (ses/halay.mp3); inmezse davul kodla sürer
+    if (T >= PARTI.dansMuzik && T < PARTI.halay && s.dansVar) continue;   // dans müziği kayıttan gelir (ses/dans.mp3)
     const dans = danslaMi(T), ak = [[220, 261.6, 329.6], [174.6, 220, 261.6], [261.6, 329.6, 392], [196, 246.9, 293.7]][Math.floor(o/2) % 4], g = T < PARTI.isinma && T > PARTI.bas ? .3 : 1;
     if (dans){ if (b % 2 === 0) vur(.5); else { zil(.06); nota(s, ak[0]/2, t, sek*.9, .16, 'sawtooth', 520); } if (b % 4 === 2) trm(.16); if ([0, 3, 6].includes(b)) ak.forEach(f => nota(s, f*2, t, sek*1.1, .035, 'sawtooth', 1900)); if (o % 8 > 3) nota(s, ak[[0, 2, 1, 2, 0, 1, 2, 1][b]]*4, t, sek*.9, .03, 'square', 3000); }
     else { if (b % 4 === 0) vur(.2*g); if (b % 4 === 2) trm(.05*g); if (b % 2) zil(.025*g); if (b === 0) ak.forEach(f => nota(s, f, t, sek*7.5, .04*g, 'triangle', 1100)); if ([1, 4, 6].includes(b)) nota(s, ak[(b + o) % 3]*2, t, sek*2.2, .045*g, 'triangle', 2400); if (b === 0 || b === 5) nota(s, ak[0]/2, t, sek*2, .12*g, 'triangle', 400); } }
