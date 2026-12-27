@@ -31,7 +31,9 @@
   .kap{max-width:1080px;margin:0 auto;padding:0 20px}
   header{background:var(--lacivert)} header .kap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
   header a{display:flex;align-items:center;min-height:48px} header img{height:32px;width:auto}
-  header .site{color:var(--soluk);font-size:.95rem;text-underline-offset:4px}
+  .muzik{min-height:44px;padding:0 18px;border:1px solid rgba(247,241,232,.4);border-radius:999px;background:none;color:inherit;font:600 .95rem var(--govde);cursor:pointer} .muzik[aria-pressed=true]{background:rgba(247,241,232,.12)}
+  .paylas{margin-top:52px} .paylas .yazi{margin-top:10px} .paylas .dugmeler{margin-top:20px} button.dugme{background:none;color:inherit;cursor:pointer} button.dugme:hover{background:var(--ipek);color:var(--lacivert)}
+  blockquote{max-width:34em;margin:22px auto 0;padding:16px 20px;border-radius:16px;background:rgba(247,241,232,.09);line-height:1.55;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
   .davet{text-align:center;padding-top:36px}
   .tarih{font:700 1.05rem/1.4 var(--baslik);color:var(--altin)}
   h1{font:800 clamp(2.1rem,6.6vw,3.9rem)/1.08 var(--baslik);letter-spacing:-.02em;margin:12px auto 0;max-width:15em;text-wrap:balance}
@@ -61,7 +63,7 @@
 </style>
 </head>
 <body data-lansman>
-<header><div class="kap"><a href="/#icerik" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay-koyu-zemin.svg" alt="Koza Ajans" width="135" height="32"></a><a class="site" href="/#icerik">Sitemize gidin</a></div></header>
+<header><div class="kap"><a href="/#icerik" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay-koyu-zemin.svg" alt="Koza Ajans" width="135" height="32"></a><button type="button" id="muzik" class="muzik" aria-pressed="false">Müziği aç</button></div></header>
 <main>
   <section class="davet">
     <div class="kap">
@@ -86,12 +88,25 @@
         <div class="dugmeler"><a class="dugme ana" href="/ofis/">Ofisimizi gezin</a><a class="dugme" href="/">Ana sayfaya gidin</a></div>
       </div>
       <div data-goster="once">
-        <div class="dugmeler"><a class="dugme ana" href="/lansman/acilis-gecesi.ics">Takvime ekle</a><a class="dugme" href="https://wa.me/?text=Koza%20Ajans%20a%C3%A7%C4%B1l%C4%B1%C5%9F%20gecesi%2C%2028%20Aral%C4%B1k%20Pazartesi%2022.00.%20Canl%C4%B1%20izleyelim%3A%20https%3A%2F%2Fkozaajans.com%2Flansman%2F" target="_blank" rel="noopener">WhatsApp'ta davet et</a></div>
+        <div class="dugmeler"><a class="dugme ana" href="/lansman/acilis-gecesi.ics">Takvime ekle</a></div>
         <p class="not">Kapılar 21.45'te açılıyor. İzlemek için bu sayfaya gelmeniz yeter, üyelik yok.</p>
       </div>
       <div data-goster="kapi canli" hidden>
         <div class="dugmeler"><a class="dugme ana buyuk" href="/ofis/">Canlı izle</a></div>
         <p class="not">Müzik ve konuşma için içeride "Sesi aç"a dokunun.</p>
+      </div>
+      <div class="paylas" data-goster="once kapi canli">
+        <h2>Tarihi bir geceyi kaçırır mısın?</h2>
+        <p class="yazi">Kapı 28 Aralık 22.00'de açılıyor, arkadaşını al gel!</p>
+        <blockquote id="mesaj">Tarihi bir geceyi kaçırır mısın? 🎆 Koza Ajans açılış gecesi 28 Aralık Pazartesi 22.00'de. Kurdele, havai fişek ve parti, hepsi canlı. Birlikte izleyelim: https://kozaajans.com/</blockquote>
+        <div class="dugmeler">
+          <a class="dugme" href="https://wa.me/?text=Tarihi%20bir%20geceyi%20ka%C3%A7%C4%B1r%C4%B1r%20m%C4%B1s%C4%B1n%3F%20%F0%9F%8E%86%20Koza%20Ajans%20a%C3%A7%C4%B1l%C4%B1%C5%9F%20gecesi%2028%20Aral%C4%B1k%20Pazartesi%2022.00%27de.%20Kurdele%2C%20havai%20fi%C5%9Fek%20ve%20parti%2C%20hepsi%20canl%C4%B1.%20Birlikte%20izleyelim%3A%20https%3A%2F%2Fkozaajans.com%2F" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="dugme" href="https://t.me/share/url?url=https%3A%2F%2Fkozaajans.com%2F&amp;text=Tarihi%20bir%20geceyi%20ka%C3%A7%C4%B1r%C4%B1r%20m%C4%B1s%C4%B1n%3F%20%F0%9F%8E%86%20Koza%20Ajans%20a%C3%A7%C4%B1l%C4%B1%C5%9F%20gecesi%2028%20Aral%C4%B1k%20Pazartesi%2022.00%27de.%20Kurdele%2C%20havai%20fi%C5%9Fek%20ve%20parti%2C%20hepsi%20canl%C4%B1.%20Birlikte%20izleyelim%21" target="_blank" rel="noopener">Telegram</a>
+          <a class="dugme" data-kopya="Facebook'ta" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fkozaajans.com%2F" target="_blank" rel="noopener">Facebook</a>
+          <a class="dugme" data-kopya="Instagram'da" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener">Instagram</a>
+          <button type="button" class="dugme" data-kopya="istediğiniz yerde">Mesajı kopyala</button>
+        </div>
+        <p class="not" id="kopyaNot" role="status">Facebook ve Instagram'da mesaj kendiliğinden kopyalanır, siz yapıştırırsınız.</p>
       </div>
     </div>
   </section>
@@ -110,5 +125,26 @@
 </main>
 <footer><div class="kap"><a href="https://kozaajans.com/"><img src="/marka/logo/simge.svg" alt="" width="24" height="24">© Copyright 2026 Koza Ajans Tüm Hakları Saklıdır.</a><nav aria-label="Yasal"><a href="/yasal/kvkk.html">KVKK</a><a href="/yasal/gizlilik.html">Gizlilik</a></nav></div></footer>
 <script src="/varliklar/lansman/sayac.js"></script>
+<script>
+// Hazır davet mesajı: Facebook ve Instagram bağlantıyla metin almaz, mesaj panoya kopyalanır
+document.querySelectorAll('[data-kopya]').forEach(d => d.addEventListener('click', () => {
+  const y = document.getElementById('mesaj').textContent, a = document.createElement('textarea'), n = document.getElementById('kopyaNot'); let oldu = false;
+  a.value = y; a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.append(a); a.select(); try { oldu = document.execCommand('copy'); } catch {} a.remove(); if (!oldu) navigator.clipboard?.writeText(y).catch(() => {});
+  n.textContent = `Mesaj kopyalandı, ${d.dataset.kopya} yapıştırın.`;
+}));
+// Arka plan müziği (kendi bestemiz): tarayıcı izin verirse hemen, vermezse ilk dokunuşta başlar; kapatan kişide kapalı kalır
+(() => {
+  const d = document.getElementById('muzik'), s = new Audio(); let cal = false; const OLAY = ['click', 'touchend', 'keydown'];
+  s.preload = 'none'; s.loop = true; s.volume = .5; s.src = '/varliklar/lansman/davet-muzik.mp3';
+  const tercih = y => { try { if (y) localStorage.setItem('davet-muzik', y); return localStorage.getItem('davet-muzik'); } catch { return null; } };
+  const yaz = () => { d.textContent = cal ? 'Müziği kapat' : 'Müziği aç'; d.setAttribute('aria-pressed', cal); };
+  const birak = () => OLAY.forEach(o => removeEventListener(o, ilk, true));
+  const ac = () => s.play().then(() => { cal = true; birak(); yaz(); }).catch(() => {});
+  function ilk(e){ if (!e.target.closest?.('#muzik')) ac(); }
+  d.onclick = () => { birak(); if (cal){ s.pause(); cal = false; tercih('kapali'); yaz(); } else { tercih('acik'); ac(); } };
+  if (tercih() !== 'kapali'){ OLAY.forEach(o => addEventListener(o, ilk, true)); ac(); }
+  document.addEventListener('visibilitychange', () => { if (cal) document.hidden ? s.pause() : s.play().catch(() => {}); });
+})();
+</script>
 </body>
 </html>
