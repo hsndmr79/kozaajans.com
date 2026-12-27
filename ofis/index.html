@@ -2801,7 +2801,7 @@ function pozUygula(k, t, dt){
   POZ_AD.forEach(a => h[a] = 0);
   if (k.poz === 'oturuyor' || k.otur > .5) oturPoz(k, h, t, dt); else ayaktaPoz(k, h, t, dt);
   // bacaklar oturma oranıyla açılır; kalkarken gövde öne eğilir
-  const f = k.ilkPoz ? 1 : 1 - Math.exp(-dt*7); k.ilkPoz = false;
+  const f = k.ilkPoz ? 1 : 1 - Math.exp(-dt*(k.cevik || 7)); k.ilkPoz = false;
   POZ_AD.forEach(a => s[a] += (h[a] - s[a])*f);
   for (const i of [0, 1]){ const ayakta = k.poz !== 'oturuyor' && k.otur <= .5; if (k.otur > 0 && k.otur < 1){ s['u' + i] = lerp(ayakta ? h['u' + i] : 0, ayakta ? -1.5 : h['u' + i], o); s['d' + i] = lerp(ayakta ? h['d' + i] : 0, ayakta ? 1.5 : h['d' + i], o); s['a' + i] = lerp(ayakta ? h['a' + i] : 0, ayakta ? 0 : h['a' + i], o); } }
   const egil = Math.sin(k.otur*Math.PI);
@@ -2850,7 +2850,7 @@ function yuruGuncelle(k, dt){
   const f = 1 - Math.exp(-dt*4); k.sap[0] += (sx - k.sap[0])*f; k.sap[1] += (sz - k.sap[1])*f; p.x += k.sap[0]; p.z += k.sap[1];
 }
 // çocuklar gündüz dışarıda: hava kararınca park ve kreş boşalır, salıncaklar durur
-const cocukVakti = () => !sonIsik || sonIsik.e > -4;
+const cocukVakti = () => !document.body.classList.contains('lansmanda') && (!sonIsik || sonIsik.e > -4);
 
 // ---- Otopark: 3 premium araç (logosuz), vale kulübesi ve vale ----
 {
@@ -3692,7 +3692,7 @@ let sesBag = null, zilAcik = localStorage.getItem('ofisZil') !== 'kapali';
 const zilDugme = document.getElementById('zilDugme');
 function zilGoster(){ zilDugme.textContent = zilAcik ? '🔔' : '🔕'; zilDugme.title = zilAcik ? 'Zil açık (kapatmak için tıkla)' : 'Zil kapalı (açmak için tıkla)'; }
 function sesAc(){   // tarayıcı otomatik çalmayı engeller: ilk dokunuşta ses bağlamı açılır
-  if (!sesBag) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) sesBag = new AC(); }
+  if (!sesBag) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) sesBag = new AC({latencyHint:'playback'}); }
   if (sesBag && sesBag.state === 'suspended') sesBag.resume();
 }
 function zilCal(){
@@ -3885,7 +3885,7 @@ const LANSMAN_ZAMANI = '2026-12-28T22:00:00+03:00';
   const saatEsitle = async () => { let en = 1e9; for (let i = 0; i < 3; i++) try { const a = Date.now(), y = await fetch(location.pathname + '?saat-esitle=' + a, {method:'HEAD', cache:'no-store'}), b = Date.now(), s = Date.parse(y.headers.get('date')); if (s && b - a < en){ en = b - a; fark = s + 500 - (a + b)/2; } } catch {} };
   const ac = async (zaman, p) => { if (lansman || bekliyor) return; bekliyor = true; const y = document.createElement('div'); y.className = 'acik-satir'; y.style.cssText = 'display:flex;top:auto;bottom:130px;left:50%;right:auto;transform:translateX(-50%);z-index:9'; y.innerHTML = '<b>Lansman</b><span>Gece hazırlanıyor…</span>'; document.body.append(y);
     try { const m = await import('/varliklar/lansman/lansman.js'); if (gezi.no >= 0) geziBitir(); tur = null; kameraHedef = null; fovHedef = null; while (gorunurKat < 2) _id('katDugme').click(); const hv = havaModu; havaModu = 'acik'; havaUygula();
-      const l = await m.kur({THREE, sahne, kamera, kontrol, renderer, kisiler, hemi, gunes, anaKapi, gokLos:GOK_LOS, MOBIL, ustKat, KAYMA, mergeGeometries, yerDegistir, pozUygula, yuruGuncelle, zaman:zaman || (z => () => performance.now()/1000 - z)(performance.now()/1000 - (p ?? -8)), prova:!zaman, logo:'/marka/logo/logo-yatay-koyu-zemin.svg', simge:'/marka/logo/simge.svg', isik:() => sonIsik, sesBag:() => { sesAc(); return sesBag; }, teklif:() => sohbetAc('satis-asistani'),
+      const l = await m.kur({THREE, sahne, kamera, kontrol, renderer, kisiler, personel:PERSONEL, hemi, gunes, anaKapi, gokLos:GOK_LOS, MOBIL, ustKat, KAYMA, mergeGeometries, yerDegistir, pozUygula, yuruGuncelle, zaman:zaman || (z => () => performance.now()/1000 - z)(performance.now()/1000 - (p ?? -8)), prova:!zaman, logo:'/marka/logo/logo-yatay-koyu-zemin.svg', simge:'/marka/logo/simge.svg', isik:() => sonIsik, sesBag:() => { sesAc(); return sesBag; }, teklif:() => sohbetAc('satis-asistani'),
         bitti:() => { lansman = null; havaModu = hv; havaUygula(); genelAyarla(); kamera.updateProjectionMatrix(); kameraGit('genel'); } }); lansman = l; if (_q.has('olcum') || prova !== null) window.ofisLansman = l; zamanGuncelle(); olcumBas = Math.max(olcumBas, performance.now() + 5000); }
     catch (e){ console.warn('Lansman açılamadı', e); } finally { y.remove(); bekliyor = false; } };
   const hazir = f => { const b = () => ilkKare ? setTimeout(b, 300) : f(); b(); };   // önce ofis görünür, sonra gösteri yüklenir

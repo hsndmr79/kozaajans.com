@@ -27,7 +27,7 @@ export async function cizgiKarakter(THREE, ad, {MOBIL = false, tembel = false} =
   const _ag = new THREE.Vector3(), agiz = h.goz && V([20, h.goz[0][1] - 72, h.goz[0][2] + 62]).sub(V(h.kemik.bas));
   const p_ = {y:0, e:0};   // at kuyruğu adım ve zıplamada salınır
   let uzakta = 0, kirp = 1.5; const _a = new THREE.Vector3();
-  v.kare = (dt, kamera, t) => { const d = kamera.getWorldPosition(_a).distanceTo(kok.getWorldPosition(new THREE.Vector3()))/(Math.tan(kamera.fov*Math.PI/360)*2), sinir = MOBIL ? 6 : 11, yakin = d < sinir && !!ag[0]; if (!ag[0] && !istek && d < sinir*1.4 && kok.visible && kok.parent?.visible !== false) v.yakinGetir();
+  v.kare = (dt, kamera, t) => { const d = kamera.getWorldPosition(_a).distanceTo(kok.getWorldPosition(new THREE.Vector3()))/(Math.tan(kamera.fov*Math.PI/360)*2), sinir = (MOBIL ? 6 : 11)*(v.hepYakin || 1), yakin = d < sinir && !!ag[0]; if (!ag[0] && !istek && d < sinir*1.4 && kok.visible && kok.parent?.visible !== false) v.yakinGetir();
     if (MOBIL && tembel && ag[0]){ if (d < sinir*2) uzakta = 0; else if ((uzakta += dt) > 20){ const m = ag[0]; ag[0] = istek = null; m.removeFromParent(); m.geometry.dispose(); m.material.map.dispose(); m.material.dispose(); } }   // telefonda uzaklaşılan kişinin ayrıntısı bellekten düşer
     if (ag[0]) ag[0].visible = yakin; ag[1].visible = !yakin; if ((kirp -= dt) < -.13) kirp = 2 + (Math.sin(t*91.7)*.5 + .5)*3.5; kapak.visible = yakin && kirp < 0; if (K.kuyruk) K.kuyruk.rotation.set(Math.sin(t*1.7)*.05 - K.bas.rotation.x*.5 + p_.y*2.2, 0, Math.sin(t*1.25)*.05 - K.bas.rotation.y*.12); };
   v.sil = () => { silindi = true; kok.removeFromParent(); ag.forEach(m => { if (!m) return; m.geometry.dispose(); m.material.map.dispose(); m.material.dispose(); }); };
