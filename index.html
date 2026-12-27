@@ -275,6 +275,34 @@
 </header>
 
 <main id="icerik">
+  <!-- Açılış gecesi, 28.12.2026 22.00: gece bitince kendiliğinden gizlenir. Kaldırmak için bu bölümü silmek yeter. -->
+  <section class="acilis" id="acilis" data-lansman aria-labelledby="acilisBaslik">
+    <style>
+      .acilis{position:relative;padding:0;background:#1D2433;color:#F7F1E8} .acilis [hidden]{display:none!important}
+      .acilis .kap{display:grid;gap:18px;padding-top:28px;padding-bottom:30px}
+      .acilis .resim{position:absolute;inset:0 0 0 auto;width:62%;background:url(/varliklar/lansman/gece.webp) 50% 62%/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 55%);mask:linear-gradient(90deg,transparent,#000 55%);opacity:.9}
+      .acilis .ic{position:relative} .acilis .gun{color:#E8B04A;font:700 1rem var(--baslik)} .acilis h2{margin-top:6px;font-size:clamp(1.5rem,3.4vw,2.1rem)}
+      .acilis .kalan{margin-top:10px;font:700 1.15rem var(--baslik);font-variant-numeric:tabular-nums} .acilis .dugme{margin-top:18px}
+      @media(max-width:767px){.acilis .resim{inset:0 0 auto;width:100%;height:210px;background-position:50% 55%;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}.acilis .kap{padding-top:176px}.acilis .dugme{width:100%}}
+    </style>
+    <div class="resim" aria-hidden="true"></div>
+    <div class="kap">
+      <div class="ic" data-goster="once kapi">
+        <p class="gun">28 Aralık Pazartesi, saat 22.00</p>
+        <h2 id="acilisBaslik">Açılış gecemize davetlisiniz</h2>
+        <p class="kalan" role="timer" aria-label="Açılışa kalan süre"><span data-sayi="gun">--</span> gün <span data-sayi="saat">--</span> saat <span data-sayi="dakika">--</span> dk <span data-sayi="saniye">--</span> sn</p>
+        <a class="dugme ana" href="/lansman/" data-goster="once">Daveti açın</a>
+        <a class="dugme ana" href="/ofis/" data-goster="kapi" hidden>İçeri girin, bekliyoruz</a>
+      </div>
+      <div class="ic" data-goster="canli" hidden>
+        <p class="gun">Şu anda canlı</p>
+        <h2>Açılış partimiz başladı</h2>
+        <a class="dugme ana" href="/ofis/">Canlı izle</a>
+      </div>
+    </div>
+    <script>if (Date.now() > Date.parse('2026-12-29T00:00:00+03:00')) document.getElementById('acilis').remove();</script>
+  </section>
+
   <!-- 1. Kahraman: kim, ne, ne yapmalıyım? -->
   <section class="kahraman" aria-labelledby="baslik">
     <div class="kap">
@@ -611,6 +639,7 @@
     <nav aria-label="Yasal"><a href="/hizmetler/">Hizmetler</a><a href="https://egitim.kozaajans.com/">Umay Akademi</a><a href="/blog/">Blog</a><a href="/blog/rss.xml">RSS</a><a href="/yasal/kvkk.html">KVKK Aydınlatma Metni</a><a href="/yasal/gizlilik.html">Gizlilik Politikası</a><a href="/yasal/kullanim-sartlari.html">Kullanım Şartları</a></nav>
   </div>
 </footer>
+<script src="/varliklar/lansman/sayac.js" defer></script>
 <script>document.querySelectorAll('.telif-yil').forEach(y => { y.textContent = Math.max(2026, new Date().getFullYear()); });</script>
 
 <dialog class="pencere" id="videoPencere" aria-labelledby="pencereBaslik">
