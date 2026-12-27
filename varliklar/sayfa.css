@@ -12,7 +12,7 @@ img,video{max-width:100%;height:auto;display:block}
 .kap{max-width:1000px;margin:0 auto;padding:0 24px}
 .ust{background:#fff;border-bottom:1px solid var(--cizgi)}
 .ust .kap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;padding-top:8px;padding-bottom:8px}
-.ust a{display:inline-flex;align-items:center;min-height:44px}.ust nav{display:flex;margin:0 -12px}
+.ust a{display:inline-flex;align-items:center;min-height:44px}.ust nav{display:flex;flex-wrap:wrap;margin:0 -12px}
 .ust nav a{padding:0 12px;text-decoration:none;color:var(--metin);font-weight:500}
 .iz{margin-top:24px;font-size:.92rem;color:var(--soluk)}.iz a{display:inline-block;padding:8px 0}
 .etiket{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--turuncu-koyu)}
@@ -27,7 +27,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}article td,article th
 .kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px;margin:24px 0 48px}
 .kartlar>p{grid-column:1/-1;margin:0;background:#fff;border-radius:16px;padding:28px;max-width:640px}
 .kart{background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:var(--metin);box-shadow:0 10px 30px rgba(30,42,68,.08)}
-.kart .ic{display:block;padding:18px 22px 22px}.kart h2{font-size:1.15rem;margin:.3em 0}.kart p{color:var(--soluk);margin:0 0 8px;font-size:.95rem}
+.kart .ic{display:block;padding:18px 22px 22px}.kart h2,.kart h3{font-size:1.15rem;margin:.3em 0}.kartlar.ikili{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}.kart p{color:var(--soluk);margin:0 0 8px;font-size:.95rem}
 footer{text-align:center;color:var(--soluk);font-size:.92rem;padding:32px 16px 96px}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .telif{display:inline-flex;align-items:center;gap:8px;text-align:left}.telif a{padding:0;color:inherit;font-weight:700;text-decoration:none}
-@media(max-width:640px){.kap{padding:0 16px}article{padding:8px 18px 24px}article table{display:block;overflow-x:auto}}
+@media(max-width:640px){.kap{padding:0 16px}.ust nav{margin:0 -7px}.ust nav a{padding:0 7px;font-size:.94rem}article{padding:8px 18px 24px}article table{display:block;overflow-x:auto}}

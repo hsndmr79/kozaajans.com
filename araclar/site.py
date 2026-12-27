@@ -55,10 +55,10 @@ def sayfa(yol, baslik, aciklama, govde, ld=(), gorsel='/varliklar/video/ofis-tur
 <link href="/varliklar/yazi/yazi.css" rel="stylesheet"><link href="/varliklar/sayfa.css" rel="stylesheet">
 {veri(*ld) if ld else ''}</head><body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
-<header class="ust"><div class="kap liste"><a href="/" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay.svg" alt="Koza Ajans" width="143" height="34"></a><nav aria-label="Ana menü"><a href="/hizmetler/">Hizmetler</a><a href="/blog/">Blog</a><a href="/ofis/">Ofisimiz</a></nav></div></header>
+<header class="ust"><div class="kap liste"><a href="/" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay.svg" alt="Koza Ajans" width="143" height="34"></a><nav aria-label="Ana menü"><a href="/hizmetler/">Hizmetler</a><a href="/sosyal-sorumluluk/">Sosyal Sorumluluk</a><a href="/blog/">Blog</a><a href="/ofis/">Ofisimiz</a></nav></div></header>
 <main id="icerik" class="kap liste">{govde}</main>
 <footer><div class="telif"><a href="{ALAN}/" aria-label="Koza Ajans, kozaajans.com"><img src="/marka/logo/simge.svg" alt="" width="24" height="24"></a><span>© Copyright <span class="telif-yil">2026</span> <a href="{ALAN}/">Koza Ajans</a> Tüm Hakları Saklıdır.</span></div>
-<div>Türkiye geneli hizmet · <a href="/hizmetler/">Hizmetler</a> · <a href="/blog/rss.xml">RSS</a> · <a href="/yasal/kvkk.html">KVKK</a> · <a href="/yasal/gizlilik.html">Gizlilik</a></div></footer>
+<div>Türkiye geneli hizmet · <a href="/hizmetler/">Hizmetler</a> · <a href="/sosyal-sorumluluk/">Sosyal Sorumluluk</a> · <a href="/blog/rss.xml">RSS</a> · <a href="/yasal/kvkk.html">KVKK</a> · <a href="/yasal/gizlilik.html">Gizlilik</a></div></footer>
 <script>document.querySelectorAll('.telif-yil').forEach(y => {{ y.textContent = Math.max(2026, new Date().getFullYear()); }});</script>
 {'<script src="/sohbet/widget.js" data-mod="whatsapp" data-canli="yok" data-wa="905432027808" data-karsilama="yok" defer></script>' if sohbet else ''}
 </body></html>
@@ -119,7 +119,7 @@ yazilar = [y for y in map(oku, sorted((KOK / 'blog/_yazilar').glob('*.md'))) if 
 yazilar.sort(key=lambda y: (y['t'], y['url']), reverse=True)
 hizmet_yollari = {f'/hizmetler/{h["slug"]}/' for h in HIZMETLER}
 dolu = [k for k in KATEGORILER if any(y['kategori'] == k for y in yazilar)]
-gecerli = {y['yol'] for y in yazilar} | hizmet_yollari | {'/', '/blog/', '/hizmetler/', '/ofis/'} | {f'/blog/kategori/{k}/' for k in dolu}
+gecerli = {y['yol'] for y in yazilar} | hizmet_yollari | {'/', '/blog/', '/hizmetler/', '/ofis/', '/sosyal-sorumluluk/'} | {f'/blog/kategori/{k}/' for k in dolu}
 for y in yazilar:
     for b in y['ic']:
         if b not in gecerli and not (KOK / b[1:]).is_file(): hatalar.append(f'{y["url"]}.md: iç bağlantı açılmıyor: {b}')
@@ -191,6 +191,35 @@ iz, izld = yol_izi(('Ana sayfa', '/'), ('Hizmetler', '/hizmetler/'))
 sayfa('/hizmetler/', 'Web Sitesi, SEO ve Sosyal Medya Hizmetleri | Koza Ajans', "Türkiye genelinde işletmelere, kurumlara ve esnafa web sitesi, SEO, sosyal medya, otomasyon, tanıtım filmi, kurumsal kimlik ve metin hizmetleri. Her birini ayrıntısıyla inceleyin.",
       iz + '<h1>Hizmetlerimiz</h1><p class="giris">Esnafa, işletmelere ve resmî kurumlara dijital hizmetler. Size uygun olanı seçin, ayrıntısını kendi sayfasında okuyun.</p><div class="kartlar">' + ''.join(map(hkart, HIZMETLER)) + '</div>' + CAGRI, [izld], sohbet=True)
 
+# ---------- Sosyal sorumluluk ----------
+AKADEMI = 'https://egitim.kozaajans.com/'
+DIZILER = [  # (adres, kapak, ad, tanıtım, süre): egitim.kozaajans.com ile aynı kalmalı
+  ('gorev-cuzdan', 'gencler', 'Görev: Cüzdan', 'Deniz on kilitli bir cüzdan bulur. Harçlık, enflasyon, kart borcu, ilk maaş ve dolandırıcılık. Her soruyu çözünce bir anahtar kazanır.', 3),
+  ('kayip-para-dosyasi', 'yetiskinler', 'Kayıp Para Dosyası', 'Yıldız ailesinin evinden para kaybolur, Umay ipuçlarını izler. Ev bütçesi, acil durum parası, kredi ve borç, telefon dolandırıcılığı.', 3),
+  ('gorev-cuzdan-2', 'gencler', 'Görev: Cüzdan 2, Borsa Şehri', 'Deniz, Efe ve Zeynep hisse almadan önce hangi soruların sorulacağını öğrenir.', 2),
+  ('kayip-para-dosyasi-2', 'yetiskinler', 'Kayıp Para Dosyası 2, Tüyo Dosyası', 'Alt komşu Rıza Bey\'in parası eksilir. Aile, bir borsa tüyosunun izini başına kadar sürer.', 2)]
+iz, izld = yol_izi(('Ana sayfa', '/'), ('Sosyal Sorumluluk', '/sosyal-sorumluluk/'))
+ACIKLAMA = "Koza Ajans'ın sosyal sorumluluk projesi Umay Akademi: herkese açık, ücretsiz finansal okuryazarlık eğitimi. 40 kısa bölüm, üyelik ve kart bilgisi yok."
+sayfa('/sosyal-sorumluluk/', 'Sosyal Sorumluluk Projelerimiz | Koza Ajans', ACIKLAMA,
+      iz + f'''<article><h1>Sosyal sorumluluk projelerimiz</h1>
+<p class="giris">Eğitim videosu hazırlamak bizim işimiz. Bu işi yalnız müşterilerimiz için değil, herkes için de yapmak istedik. Bu yüzden hazırladığımız finansal okuryazarlık eğitimini ücretsiz olarak herkese açtık.</p>
+<h2>Umay Akademi: ücretsiz finansal okuryazarlık eğitimi</h2>
+<p>Umay Akademi'de para konuları kısa hikâyelerle anlatılır. Bütçe yapmayı, borcu yönetmeyi, birikime başlamayı ve dolandırıcılardan korunmayı günlük hayattan örneklerle öğrenirsiniz.</p>
+<p><a class="dugme" href="{AKADEMI}">Ücretsiz eğitime başlayın</a></p>
+<video class="kapak" controls playsinline preload="none" poster="/varliklar/akademi/tanitim.jpg" width="1280" height="720" aria-label="Umay Akademi tanıtım filmi"><source src="/varliklar/projeler/finansal-egitim.mp4" type="video/mp4"></video>
+<p class="tarih">Umay bir yapay zekâ karakteridir. Sesler ve çizimler yapay zekâ ile üretilmiştir.</p>
+<h2>Eğitimde neler var?</h2>
+<ul class="kapsam"><li><b>4 dizi, 40 kısa bölüm</b>Her bölüm yaklaşık 2–3 dakika sürer. Yazılı metni de vardır.</li><li><b>Her bölümde küçük bir test</b>5 soruyu istediğiniz kadar tekrar çözersiniz.</li><li><b>Günlük hayattan görevler</b>Öğrendiğinizi evde ya da alışverişte denersiniz.</li><li><b>Katılım sertifikası</b>Bir dizinin 10 bölümünü bitirince ücretsiz indirirsiniz.</li></ul>
+<h2>Gerçekten ücretsiz mi?</h2>
+<p>Evet. Bütün bölümler ve sertifikalar ücretsizdir. Üyelik, kart bilgisi ya da ödeme istemiyoruz. Test puanınız yalnız kendi cihazınızda durur, bize gönderilmez.</p>
+<h2>Kimler izleyebilir?</h2>
+<p>Bütün diziler her yaşa uygundur. Harçlığını yönetmek isteyen öğrenci de, ev bütçesi kuran aile de kendinden bir şey bulur.</p>
+<p class="tarih">Bu eğitim genel bilgi verir, yatırım tavsiyesi değildir. Hiçbir ürün, yatırım ya da coin önerilmez.</p></article>
+<h2>Bir dizi seçin</h2><div class="kartlar ikili">''' + ''.join(
+      f'<a class="kart" href="{AKADEMI}finansal-okuryazarlik/{a}/"><img src="/varliklar/akademi/kapak-{k}.webp" alt="" width="800" height="450" loading="lazy"><span class="ic"><h3>{e(ad)}</h3><p>{e(t)}</p><span class="tarih">10 bölüm · her biri yaklaşık {dk} dk · ücretsiz</span></span></a>' for a, k, ad, t, dk in DIZILER) + '</div>',
+      [{'@type': 'Course', 'name': 'Umay Akademi Finansal Okuryazarlık Eğitimi', 'description': ACIKLAMA, 'url': AKADEMI, 'inLanguage': 'tr', 'isAccessibleForFree': True, 'provider': KURUM}, izld],
+      '/varliklar/akademi/tanitim.jpg', (1280, 720))
+
 # ---------- Elle hazırlanan sayfaların SEO alanları (tekrar çalıştırmak zarar vermez) ----------
 def ekle(ad, yol, aciklama=None, islem=None):
     p = KOK / ad; s = p.read_text(encoding='utf-8')
@@ -228,7 +257,7 @@ ekle('yasal/kullanim-sartlari.html', '/yasal/kullanim-sartlari.html', "kozaajans
 ekle('sohbet/aydinlatma.html', '/sohbet/aydinlatma.html', "Koza Ajans sitesindeki sohbet için kişisel verilerin korunması aydınlatma metni.")
 
 # ---------- Site haritası ve robots ----------
-harita = [('/', None), ('/hizmetler/', None)] + [(f'/hizmetler/{h["slug"]}/', None) for h in HIZMETLER]
+harita = [('/', None), ('/hizmetler/', None), ('/sosyal-sorumluluk/', None)] + [(f'/hizmetler/{h["slug"]}/', None) for h in HIZMETLER]
 if yazilar: harita += [('/blog/', max(y['g'] for y in yazilar))]  # boş blog haritaya girmez
 harita += [(f'/blog/kategori/{k}/', max(y['g'] for y in yazilar if y['kategori'] == k)) for k in dolu] + [(y['yol'], y['g']) for y in yazilar]
 harita += [(f'/{p}', None) for p in ('ofis/', 'yasal/kvkk.html', 'yasal/gizlilik.html', 'yasal/kullanim-sartlari.html')]
