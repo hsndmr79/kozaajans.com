@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<base target="_top">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Açılış Gecesi, 28 Aralık 22.00 | Koza Ajans</title>
 <link rel="canonical" href="https://kozaajans.com/lansman/">
@@ -28,8 +29,9 @@
   a{color:inherit} p,h1,h2,ol,dl,dd{margin:0} img{display:block;max-width:100%}
   :focus-visible{outline:3px solid var(--turuncu);outline-offset:3px;border-radius:6px}
   .kap{max-width:1080px;margin:0 auto;padding:0 20px}
-  header{background:var(--lacivert)} header .kap{display:flex;align-items:center;min-height:64px}
+  header{background:var(--lacivert)} header .kap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
   header a{display:flex;align-items:center;min-height:48px} header img{height:32px;width:auto}
+  header .site{color:var(--soluk);font-size:.95rem;text-underline-offset:4px}
   .davet{text-align:center;padding-top:36px}
   .tarih{font:700 1.05rem/1.4 var(--baslik);color:var(--altin)}
   h1{font:800 clamp(2.1rem,6.6vw,3.9rem)/1.08 var(--baslik);letter-spacing:-.02em;margin:12px auto 0;max-width:15em;text-wrap:balance}
@@ -59,7 +61,7 @@
 </style>
 </head>
 <body data-lansman>
-<header><div class="kap"><a href="/" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay-koyu-zemin.svg" alt="Koza Ajans" width="135" height="32"></a></div></header>
+<header><div class="kap"><a href="/#icerik" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay-koyu-zemin.svg" alt="Koza Ajans" width="135" height="32"></a><a class="site" href="/#icerik">Sitemize gidin</a></div></header>
 <main>
   <section class="davet">
     <div class="kap">

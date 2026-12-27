@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koza Ajans | Web Sitesi, Sosyal Medya ve Tanıtım Filmi</title>
+<!-- Açılış gecesine kadar ana adres daveti gösterir (/lansman/), 29.12.2026 00.00'da bu sayfa kendiliğinden döner. Sayfa silinmedi, altta durur; /#icerik gibi bölüm adresleri hep bu sayfayı açar. Sonra bu script ve stil silinebilir. -->
+<style>html.davette{overflow:hidden;background:#1D2433}html.davette body{display:none!important}#davetiye{position:fixed;inset:0;width:100%;height:100%;border:0;background:#1D2433}</style>
+<script>
+(() => {
+  const SON = Date.parse('2026-12-29T00:00:00+03:00'), kok = document.documentElement; let cerceve = null;
+  const gidildi = () => { try { return sessionStorage.getItem('acilis-ofis'); } catch { return null; } };   // ofise geçen kişi geri dönünce bu sayfayı görür
+  window.davetAc = () => { if (cerceve || location.hash || gidildi()) return; cerceve = document.createElement('iframe'); cerceve.id = 'davetiye'; cerceve.title = 'Açılış gecesi daveti'; cerceve.src = '/lansman/'; kok.classList.add('davette'); kok.append(cerceve); };
+  window.davetKapat = () => { if (!cerceve) return; cerceve.remove(); cerceve = null; kok.classList.remove('davette'); };
+  if (Date.now() < SON) window.davetAc();
+  addEventListener('hashchange', () => { if (!location.hash) return; window.davetKapat(); document.getElementById(location.hash.slice(1))?.scrollIntoView(); });
+})();
+</script>
 <!-- seo -->
 <link rel="canonical" href="https://kozaajans.com/">
 <meta property="og:url" content="https://kozaajans.com/">
