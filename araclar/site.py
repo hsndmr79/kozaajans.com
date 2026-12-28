@@ -38,11 +38,12 @@ def yol_izi(*adimlar):
     ld = {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': a, 'item': ALAN + y} for i, (a, y) in enumerate(adimlar)]}
     return f'<nav class="iz" aria-label="Yol izi">{h}</nav>', ld
 
-MENU = [('/', 'Ana Sayfa'), ('/#hizmetler', 'Hizmetler'), ('/#markalar', 'Markalarımız'), ('/#projeler', 'Projelerimiz'), ('/#ofis', 'Ofisimiz'),
+SERIT = '<a class="ofis-serit" href="/ofis/"><i class="yesil" aria-hidden="true"></i><span>Canlı ofisimiz şu an açık<span class="uzun">, ekibimizi çalışırken görün</span></span><b>İçeri girin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></b></a>'  # ana sayfadaki şeritle aynı kalmalı
+MENU = [('/', 'Ana Sayfa'), ('/#hizmetler', 'Hizmetler'), ('/#markalar', 'Markalarımız'), ('/#projeler', 'Projelerimiz'), ('/ofis/', '<i class="yesil" aria-hidden="true"></i>Canlı Ofis'),
         ('/sosyal-sorumluluk/', 'Sosyal Sorumluluk'), ('/blog/', 'Blog')]  # ana sayfadaki üst menüyle aynı kalmalı
 def menu(yol):
     bag = ''.join(f'<a href="{y}"{" aria-current=" + chr(34) + ("page" if y == yol else "true") + chr(34) if (y != '/' and yol.startswith(y)) or (y == "/#hizmetler" and yol.startswith("/hizmetler/")) else ""}>{ad}</a>' for y, ad in MENU)
-    return (f'<header class="ust" id="ust"><div class="kap"><a class="marka" href="/" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay.svg" alt="Koza Ajans" width="143" height="34"></a>'
+    return (SERIT + f'<header class="ust" id="ust"><div class="kap"><a class="marka" href="/" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay.svg" alt="Koza Ajans" width="143" height="34"></a>'
             f'<nav id="anaMenu" aria-label="Ana menü">{bag}</nav><div class="sag"><a class="dugme" href="/#iletisim" data-sohbet-ac>Ücretsiz demo<span class="uzun">&nbsp;iste</span></a>'
             '<button class="menu-dugme" id="menuDugme" type="button" aria-label="Menü" aria-expanded="false" aria-controls="anaMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="cizgi" d="M4 7h16M4 12h16M4 17h16"/><path class="carpi" d="M6 6l12 12M18 6 6 18"/></svg></button></div></div></header>')
 MENU_JS = """(() => { const u = document.getElementById('ust'), m = document.getElementById('anaMenu'), d = document.getElementById('menuDugme');
@@ -66,7 +67,7 @@ def sayfa(yol, baslik, aciklama, govde, ld=(), gorsel='/varliklar/video/ofis-tur
 <meta name="twitter:card" content="summary_large_image">
 {ek}<link rel="icon" href="/marka/logo/simge.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Koza Ajans Blog" href="/blog/rss.xml">
-<link href="/varliklar/yazi/yazi.css" rel="stylesheet"><link href="/varliklar/sayfa.css?v=20261228b" rel="stylesheet">
+<link href="/varliklar/yazi/yazi.css" rel="stylesheet"><link href="/varliklar/sayfa.css?v=20261228c" rel="stylesheet">
 {veri(*ld) if ld else ''}</head><body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 {menu(yol)}

@@ -63,8 +63,8 @@
   .ust .kap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
   .ust img{height:34px;width:auto}
   .ust .marka{display:flex;align-items:center;min-height:44px;flex:0 0 auto}
-  .ust nav{display:flex;gap:4px;font-weight:500;font-size:1rem}
-  .ust nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:var(--soluk)} .ust nav a:hover{color:var(--lacivert);background:rgba(30,42,68,.06)}
+  .ust nav{display:flex;gap:0;white-space:nowrap;font-weight:500;font-size:1rem}
+  .ust nav a{display:flex;align-items:center;min-height:44px;padding:0 9px;border-radius:10px;text-decoration:none;color:var(--soluk)} .ust nav a:hover{color:var(--lacivert);background:rgba(30,42,68,.06)}
   .ust .dugme{white-space:nowrap}
   .ust .sag{display:flex;align-items:center;gap:8px}
   .menu-dugme{display:none;width:44px;height:44px;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--lacivert);cursor:pointer}
@@ -73,6 +73,23 @@
   .atla{position:absolute;left:16px;top:-80px;z-index:30;background:var(--lacivert);color:#fff;padding:12px 18px;border-radius:10px} .atla:focus{top:12px}
   section[id]{scroll-margin-top:68px}
   .ust .dugme{min-height:44px;padding:0 18px;font-size:.92rem;gap:0}
+
+  /* Canlı ofis girişi: üst şerit ve yeşil nokta (varliklar/sayfa.css ile aynı kalmalı) */
+  .ofis-serit{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:6px 16px;background:var(--lacivert);color:#fff;font-size:.95rem;line-height:1.3;text-decoration:none}
+  .ofis-serit b{display:inline-flex;align-items:center;gap:6px;color:#FFB08F;white-space:nowrap}.ofis-serit svg{width:18px;height:18px;transition:transform .2s ease}
+  .ofis-serit:hover b{text-decoration:underline}.ofis-serit:hover svg{transform:translateX(4px)}.ofis-serit:focus-visible{outline-offset:-4px}
+  .yesil{position:relative;flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#3DDC84}.ust nav .yesil{margin-right:7px;background:#2E9E5B}
+  .yesil::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:yesil-nabiz 1.8s ease-out infinite}
+  @keyframes yesil-nabiz{from{transform:scale(1);opacity:.7}to{transform:scale(2.6);opacity:0}}
+  @media(max-width:719px){.ofis-serit .uzun{display:none}}
+  @media(prefers-reduced-motion:reduce){.yesil::after{animation:none;opacity:0}}
+  /* Açılış videosu ve ofis kareleri ofisin kapısıdır */
+  .kapi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:18px;text-decoration:none}
+  .kapi span{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;background:var(--turuncu);color:var(--lacivert);font:800 1.08rem var(--baslik);box-shadow:0 10px 30px rgba(15,22,38,.5);transition:transform .2s ease}
+  .kapi svg{width:22px;height:22px} .kapi:hover span,.kapi:focus-visible span{transform:scale(1.06)}
+  @media (max-width:719px){ .kapi{padding-top:84px} .kapi span{min-height:48px;padding:0 20px;font-size:1rem} }
+  .kare .kapi{border-radius:var(--r)} .kare .kapi:focus-visible{outline-offset:-4px}
+  .dugme.ofise{background:var(--lacivert);color:#fff} .dugme.ofise:hover{background:var(--lacivert-2);transform:translateY(-2px)}
 
   /* Kahraman */
   .kahraman{padding:48px 0 72px;overflow:hidden}
@@ -261,10 +278,11 @@
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 
+<a class="ofis-serit" href="/ofis/"><i class="yesil" aria-hidden="true"></i><span>Canlı ofisimiz şu an açık<span class="uzun">, ekibimizi çalışırken görün</span></span><b>İçeri girin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></b></a>
 <header class="ust" id="ust">
   <div class="kap">
     <a class="marka" href="#" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay.svg" alt="Koza Ajans" width="143" height="34"></a>
-    <nav id="anaMenu" aria-label="Ana menü"><a href="#">Ana Sayfa</a><a href="#hizmetler">Hizmetler</a><a href="#markalar">Markalarımız</a><a href="#projeler">Projelerimiz</a><a href="#ofis">Ofisimiz</a><a href="/sosyal-sorumluluk/">Sosyal Sorumluluk</a><a href="/blog/">Blog</a></nav>
+    <nav id="anaMenu" aria-label="Ana menü"><a href="#">Ana Sayfa</a><a href="#hizmetler">Hizmetler</a><a href="#markalar">Markalarımız</a><a href="#projeler">Projelerimiz</a><a href="/ofis/"><i class="yesil" aria-hidden="true"></i>Canlı Ofis</a><a href="/sosyal-sorumluluk/">Sosyal Sorumluluk</a><a href="/blog/">Blog</a></nav>
     <div class="sag">
       <a class="dugme ana" href="#iletisim" data-sohbet-ac>Ücretsiz demo<span class="uzun">&nbsp;iste</span></a>
       <button class="menu-dugme" id="menuDugme" type="button" aria-label="Menü" aria-expanded="false" aria-controls="anaMenu">
@@ -286,8 +304,8 @@
           <a class="dugme ana" href="#iletisim" data-sohbet-ac>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             Ücretsiz demo iste</a>
-          <a class="dugme ikinci" href="/ofis/">
-            Ofisimize girin
+          <a class="dugme ofise" href="/ofis/">
+            <i class="yesil" aria-hidden="true"></i>Canlı ofisimize girin
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         </div>
         <div class="guven">
@@ -306,6 +324,7 @@
           <source src="/varliklar/video/ofis-tur.mp4" type="video/mp4">
         </video>
         <span class="canli">7/24 AÇIK OFİS</span>
+        <a class="kapi" href="/ofis/"><span>Canlı ofise girin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
         <button class="durdur" id="durdur" type="button" aria-label="Videoyu durdur">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
         </button>
@@ -567,11 +586,13 @@
           <video autoplay muted loop playsinline preload="none" data-kapak="/varliklar/video/ofis-lobi.webp" width="960" height="540" data-tembel aria-label="Lobide sekreter Defne ziyaretçileri karşılıyor">
             <source data-src="/varliklar/video/ofis-lobi.mp4" type="video/mp4"></video>
           <figcaption>Lobi · Defne sizi karşılar</figcaption>
+          <a class="kapi" href="/ofis/" aria-label="Canlı ofise girin: Lobi"></a>
         </figure>
         <figure class="kare belir" style="margin:0">
           <video autoplay muted loop playsinline preload="none" data-kapak="/varliklar/video/ofis-uretim.webp" width="960" height="540" data-tembel aria-label="Üretim katında ajanlar masalarında çalışıyor">
             <source data-src="/varliklar/video/ofis-uretim.mp4" type="video/mp4"></video>
           <figcaption>Üretim katı · İşiniz burada hazırlanır</figcaption>
+          <a class="kapi" href="/ofis/" aria-label="Canlı ofise girin: Üretim katı"></a>
         </figure>
       </div>
       <div class="ekip belir" aria-label="Ekibimizden bazıları">
@@ -583,7 +604,7 @@
         <div class="kisi"><img src="/sohbet/avatar/metin-yazari.jpg" alt="" width="40" height="40" loading="lazy"><div><b>Metin Yazarı</b><span>İçerik</span></div></div>
       </div>
       <div class="dugmeler">
-        <a class="dugme ana" href="/ofis/">3D ofise girin
+        <a class="dugme ana" href="/ofis/">Canlı ofise girin
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </div>
       <p class="not">3D ofis bilgisayar, tablet ve telefonda açılır. İlk açılış internet hızınıza göre biraz sürebilir.</p>
