@@ -3878,7 +3878,7 @@ document.addEventListener('visibilitychange', sesGuncelle);
 havaCek(); setInterval(() => { if (!document.hidden) havaCek(); }, 10*6e4);
 // ---- Canlı lansman: tarih yazılınca herkes aynı anda aynı gösteriyi görür. Tarih yokken hiçbir şey yüklenmez. ----
 // Tarih biçimi: '2027-01-20T21:00:00+03:00'. Prova: ?lansman (baştan) ya da ?lansman=150 (o saniyeden). Canlı sitede prova, gece bitene kadar kapalıdır.
-const LANSMAN_ZAMANI = '2026-12-28T22:00:00+03:00';
+const LANSMAN_ZAMANI = null;   // açılış gecesi 28.12.2026 22.00'de yapıldı; ?lansman ile yeniden izlenir
 { const bas = LANSMAN_ZAMANI ? Date.parse(LANSMAN_ZAMANI)/1000 : null, prova = _q.has('lansman') && (['127.0.0.1', 'localhost'].includes(location.hostname) || Date.now() > (bas + 7200)*1000) ? +_q.get('lansman') || -8 : null, ONCE = 900, SONRA = 7200; let fark = 0, bekliyor = false;
   const simdi = () => (Date.now() + fark)/1000;
   // telefonun saati yanlış olabilir: sitenin sunucu saati esas alınır (en kısa süren üç denemeden)
