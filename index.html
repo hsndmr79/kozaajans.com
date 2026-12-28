@@ -314,6 +314,27 @@
     </div>
   </section>
 
+  <!-- Açılış gecesi videosu: film değişince aynı adla koyup ?v= sayısını artırın -->
+  <section class="gece" id="acilis-gecesi" aria-labelledby="geceBaslik">
+    <style>
+      .gece{background:#1D2433;color:#F7F1E8} .gece h2{color:#F7F1E8} .gece .bolum-bas p{color:#C9CFDB}
+      .gece video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r);background:#0F1626;box-shadow:0 24px 60px rgba(0,0,0,.35)} .gece .film-not{color:#AEB6C6}
+    </style>
+    <div class="kap">
+      <div class="bolum-bas belir">
+        <h2 id="geceBaslik">Açılış gecemizi izleyin</h2>
+        <p>28 Aralık 2026 gecesi dijital ofisimizin kapılarını açtık. Umay'ın konuşması, kurdele, havai fişekler, pasta ve halay bu filmde.</p>
+      </div>
+      <div class="belir">
+        <video class="film" controls playsinline preload="none" width="1280" height="720" data-tembel data-kapak="/varliklar/acilis-gecesi/film.jpg?v=1" aria-label="Koza Ajans açılış gecesi filmi, 8 dakika">
+          <source src="/varliklar/acilis-gecesi/film-dar.mp4?v=1" type="video/mp4" media="(max-width:767px)">
+          <source src="/varliklar/acilis-gecesi/film.mp4?v=1" type="video/mp4">
+        </video>
+        <p class="film-not">Filmdeki ses, müzik ve görüntüler yapay zekâ ile üretildi.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="beyaz" id="biz-kimiz" aria-labelledby="bizBaslik">
     <div class="kap">
       <div class="bolum-bas belir">
