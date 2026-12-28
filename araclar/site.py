@@ -199,7 +199,7 @@ DIZILER = [  # (adres, kapak, ad, tanıtım, süre): egitim.kozaajans.com ile ay
   ('gorev-cuzdan-2', 'gencler', 'Görev: Cüzdan 2, Borsa Şehri', 'Deniz, Efe ve Zeynep hisse almadan önce hangi soruların sorulacağını öğrenir.', 2),
   ('kayip-para-dosyasi-2', 'yetiskinler', 'Kayıp Para Dosyası 2, Tüyo Dosyası', 'Alt komşu Rıza Bey\'in parası eksilir. Aile, bir borsa tüyosunun izini başına kadar sürer.', 2)]
 iz, izld = yol_izi(('Ana sayfa', '/'), ('Sosyal Sorumluluk', '/sosyal-sorumluluk/'))
-ACIKLAMA = "Koza Ajans'ın sosyal sorumluluk projesi Umay Akademi: herkese açık, ücretsiz finansal okuryazarlık eğitimi. 40 kısa bölüm, üyelik ve kart bilgisi yok."
+ACIKLAMA = "Koza Ajans'ın sosyal sorumluluk projesi Umay Akademi: herkese açık, ücretsiz finansal okuryazarlık eğitimi. 40 kısa bölüm, üyelik ücretsiz, kart bilgisi yok."
 sayfa('/sosyal-sorumluluk/', 'Sosyal Sorumluluk Projelerimiz | Koza Ajans', ACIKLAMA,
       iz + f'''<article><h1>Sosyal sorumluluk projelerimiz</h1>
 <p class="giris">Eğitim videosu hazırlamak bizim işimiz. Bu işi yalnız müşterilerimiz için değil, herkes için de yapmak istedik. Bu yüzden hazırladığımız finansal okuryazarlık eğitimini ücretsiz olarak herkese açtık.</p>
@@ -211,7 +211,7 @@ sayfa('/sosyal-sorumluluk/', 'Sosyal Sorumluluk Projelerimiz | Koza Ajans', ACIK
 <h2>Eğitimde neler var?</h2>
 <ul class="kapsam"><li><b>4 dizi, 40 kısa bölüm</b>Her bölüm yaklaşık 2–3 dakika sürer. Yazılı metni de vardır.</li><li><b>Her bölümde küçük bir test</b>5 soruyu istediğiniz kadar tekrar çözersiniz.</li><li><b>Günlük hayattan görevler</b>Öğrendiğinizi evde ya da alışverişte denersiniz.</li><li><b>Katılım sertifikası</b>Bir dizinin 10 bölümünü bitirince ücretsiz indirirsiniz.</li></ul>
 <h2>Gerçekten ücretsiz mi?</h2>
-<p>Evet. Bütün bölümler ve sertifikalar ücretsizdir. Üyelik, kart bilgisi ya da ödeme istemiyoruz. Test puanınız yalnız kendi cihazınızda durur, bize gönderilmez.</p>
+<p>Evet. Bütün bölümler ve sertifikalar ücretsizdir. Dersler ücretsiz üyelikle açılır. Yalnız ad ve e-posta isteriz, kart bilgisi ya da ödeme istemeyiz. Test puanınız yalnız kendi cihazınızda durur, bize gönderilmez.</p>
 <h2>Kimler izleyebilir?</h2>
 <p>Bütün diziler her yaşa uygundur. Harçlığını yönetmek isteyen öğrenci de, ev bütçesi kuran aile de kendinden bir şey bulur.</p>
 <p class="tarih">Bu eğitim genel bilgi verir, yatırım tavsiyesi değildir. Hiçbir ürün, yatırım ya da coin önerilmez.</p></article>
