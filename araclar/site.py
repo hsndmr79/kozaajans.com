@@ -39,7 +39,7 @@ def yol_izi(*adimlar):
     return f'<nav class="iz" aria-label="Yol izi">{h}</nav>', ld
 
 SERIT = '<a class="ofis-serit" href="/ofis/"><i class="yesil" aria-hidden="true"></i><span>Canlı ofisimiz şu an açık<span class="uzun">, ekibimizi çalışırken görün</span></span><b>İçeri girin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></b></a>'  # ana sayfadaki şeritle aynı kalmalı
-MENU = [('/', 'Ana Sayfa'), ('/#hizmetler', 'Hizmetler'), ('/#markalar', 'Markalarımız'), ('/#projeler', 'Projelerimiz'), ('/ofis/', '<i class="yesil" aria-hidden="true"></i>Canlı Ofis'),
+MENU = [('/', 'Ana Sayfa'), ('/#hizmetler', 'Hizmetler'), ('/#markalar', 'Markalarımız'), ('/#projeler', 'Projelerimiz'), 
         ('/sosyal-sorumluluk/', 'Sosyal Sorumluluk'), ('/blog/', 'Blog')]  # ana sayfadaki üst menüyle aynı kalmalı
 def menu(yol):
     bag = ''.join(f'<a href="{y}"{" aria-current=" + chr(34) + ("page" if y == yol else "true") + chr(34) if (y != '/' and yol.startswith(y)) or (y == "/#hizmetler" and yol.startswith("/hizmetler/")) else ""}>{ad}</a>' for y, ad in MENU)
