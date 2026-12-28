@@ -38,6 +38,20 @@ def yol_izi(*adimlar):
     ld = {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': a, 'item': ALAN + y} for i, (a, y) in enumerate(adimlar)]}
     return f'<nav class="iz" aria-label="Yol izi">{h}</nav>', ld
 
+MENU = [('/#hizmetler', 'Hizmetler'), ('/#markalar', 'Markalarımız'), ('/#projeler', 'Projelerimiz'), ('/#ofis', 'Ofisimiz'),
+        ('/sosyal-sorumluluk/', 'Sosyal Sorumluluk'), ('/blog/', 'Blog')]  # ana sayfadaki üst menüyle aynı kalmalı
+def menu(yol):
+    bag = ''.join(f'<a href="{y}"{" aria-current=" + chr(34) + ("page" if y == yol else "true") + chr(34) if yol.startswith(y) or (y == "/#hizmetler" and yol.startswith("/hizmetler/")) else ""}>{ad}</a>' for y, ad in MENU)
+    return (f'<header class="ust" id="ust"><div class="kap"><a class="marka" href="/" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay.svg" alt="Koza Ajans" width="143" height="34"></a>'
+            f'<nav id="anaMenu" aria-label="Ana menü">{bag}</nav><div class="sag"><a class="dugme" href="/#iletisim" data-sohbet-ac>Ücretsiz demo<span class="uzun">&nbsp;iste</span></a>'
+            '<button class="menu-dugme" id="menuDugme" type="button" aria-label="Menü" aria-expanded="false" aria-controls="anaMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="cizgi" d="M4 7h16M4 12h16M4 17h16"/><path class="carpi" d="M6 6l12 12M18 6 6 18"/></svg></button></div></div></header>')
+MENU_JS = """(() => { const u = document.getElementById('ust'), m = document.getElementById('anaMenu'), d = document.getElementById('menuDugme');
+const ayar = a => { m.classList.toggle('acik', a); d.setAttribute('aria-expanded', a); d.setAttribute('aria-label', a ? 'Menüyü kapat' : 'Menü'); };
+d.onclick = () => ayar(!m.classList.contains('acik')); m.addEventListener('click', e => { if (e.target.closest('a')) ayar(false); });
+document.addEventListener('click', e => { if (!u.contains(e.target)) ayar(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('acik')) { ayar(false); d.focus(); } });
+addEventListener('scroll', () => u.classList.toggle('kaydi', scrollY > 8), {passive: true}); })();"""
+
 def sayfa(yol, baslik, aciklama, govde, ld=(), gorsel='/varliklar/video/ofis-tur.jpg', olcu=(1120, 630), tur='website', ek='', sohbet=False, dizin=True, dosya=None):
     kok = f'<link rel="canonical" href="{ALAN}{yol}">' if dizin else '<meta name="robots" content="noindex, follow">'
     yaz(dosya or yol.lstrip('/') + 'index.html', f'''<!DOCTYPE html>
@@ -52,14 +66,15 @@ def sayfa(yol, baslik, aciklama, govde, ld=(), gorsel='/varliklar/video/ofis-tur
 <meta name="twitter:card" content="summary_large_image">
 {ek}<link rel="icon" href="/marka/logo/simge.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Koza Ajans Blog" href="/blog/rss.xml">
-<link href="/varliklar/yazi/yazi.css" rel="stylesheet"><link href="/varliklar/sayfa.css" rel="stylesheet">
+<link href="/varliklar/yazi/yazi.css" rel="stylesheet"><link href="/varliklar/sayfa.css?v=20261228" rel="stylesheet">
 {veri(*ld) if ld else ''}</head><body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
-<header class="ust"><div class="kap liste"><a href="/" aria-label="Koza Ajans ana sayfa"><img src="/marka/logo/logo-yatay.svg" alt="Koza Ajans" width="143" height="34"></a><nav aria-label="Ana menü"><a href="/hizmetler/">Hizmetler</a><a href="/sosyal-sorumluluk/">Sosyal Sorumluluk</a><a href="/blog/">Blog</a><a href="/ofis/">Ofisimiz</a></nav></div></header>
+{menu(yol)}
 <main id="icerik" class="kap liste">{govde}</main>
 <footer><div class="telif"><a href="{ALAN}/" aria-label="Koza Ajans, kozaajans.com"><img src="/marka/logo/simge.svg" alt="" width="24" height="24"></a><span>© Copyright <span class="telif-yil">2026</span> <a href="{ALAN}/">Koza Ajans</a> Tüm Hakları Saklıdır.</span></div>
 <div>Türkiye geneli hizmet · <a href="/hizmetler/">Hizmetler</a> · <a href="/sosyal-sorumluluk/">Sosyal Sorumluluk</a> · <a href="/blog/rss.xml">RSS</a> · <a href="/yasal/kvkk.html">KVKK</a> · <a href="/yasal/gizlilik.html">Gizlilik</a></div></footer>
-<script>document.querySelectorAll('.telif-yil').forEach(y => {{ y.textContent = Math.max(2026, new Date().getFullYear()); }});</script>
+<script>document.querySelectorAll('.telif-yil').forEach(y => {{ y.textContent = Math.max(2026, new Date().getFullYear()); }});
+{MENU_JS}</script>
 {'<script src="/sohbet/widget.js" data-mod="whatsapp" data-canli="yok" data-wa="905432027808" data-karsilama="yok" defer></script>' if sohbet else ''}
 </body></html>
 ''')
